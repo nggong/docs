@@ -151,6 +151,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../docs/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../../docs/software-development-plan.html" class="sidebar-item-text sidebar-link">
@@ -590,6 +596,116 @@ production -&gt; 2026.09.01.01</code></pre>
 </section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof window.tippy !== "function") return;
+
+  const glossaries = new Map();
+  const dismissPopups = [];
+
+  function loadGlossary(url) {
+    if (url.origin === window.location.origin && url.pathname === window.location.pathname) {
+      return Promise.resolve(document);
+    }
+    if (!glossaries.has(url.href)) {
+      const request = fetch(url.href)
+        .then(response => {
+          if (!response.ok) throw new Error("Glossary unavailable");
+          return response.text();
+        })
+        .then(html => new DOMParser().parseFromString(html, "text/html"))
+        .catch(error => {
+          glossaries.delete(url.href);
+          throw error;
+        });
+      glossaries.set(url.href, request);
+    }
+    return glossaries.get(url.href);
+  }
+
+  function termContent(glossary, id, url) {
+    const section = glossary.getElementById(id);
+    if (!section?.matches("section.level4")) return null;
+
+    const content = section.cloneNode(true);
+    content.removeAttribute("id");
+    for (const element of content.querySelectorAll("[id]")) element.removeAttribute("id");
+    for (const anchor of content.querySelectorAll(".anchorjs-link")) anchor.remove();
+    for (const link of content.querySelectorAll("a[href]")) {
+      link.href = new URL(link.getAttribute("href"), url).href;
+    }
+    return content;
+  }
+
+  for (const link of document.querySelectorAll("main.content a[href]")) {
+    let url;
+    let id;
+    try {
+      url = new URL(link.href);
+      if (url.origin !== window.location.origin || !url.pathname.endsWith("/docs/glossary.html") || !url.hash) {
+        continue;
+      }
+      id = decodeURIComponent(url.hash.slice(1));
+      url.hash = "";
+    } catch {
+      continue;
+    }
+
+    let active = false;
+    let loaded = false;
+    let loading = false;
+    const instance = window.tippy(link, {
+      content: "",
+      theme: "quarto",
+      maxWidth: 500,
+      placement: "bottom-start",
+      arrow: false,
+      delay: [100, 100],
+      interactive: true,
+      appendTo: () => document.body,
+      aria: { content: "describedby" },
+      trigger: "mouseenter focus",
+      onTrigger() {
+        active = true;
+      },
+      onUntrigger() {
+        active = link.matches(":hover") || document.activeElement === link;
+      },
+      onShow(popup) {
+        if (loaded) return;
+        if (!loading) {
+          loading = true;
+          loadGlossary(url)
+            .then(glossary => {
+              const content = termContent(glossary, id, url);
+              if (!content) return;
+              popup.setContent(content);
+              loaded = true;
+              if (active) popup.show();
+            })
+            .catch(() => {
+              // A failed preview must leave the ordinary glossary link usable.
+            })
+            .finally(() => {
+              loading = false;
+            });
+        }
+        return false;
+      }
+    });
+    dismissPopups.push(() => {
+      active = false;
+      instance.hide();
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      for (const dismiss of dismissPopups) dismiss();
+    }
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -997,7 +1113,7 @@ production -&gt; 2026.09.01.01</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g7e35bef</p>
+<p>Draft post-v0.0.3 gff6bf1a</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>

@@ -151,6 +151,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Overview</span></a>
   </div>
 </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../docs/software-development-plan.html" class="sidebar-item-text sidebar-link">
@@ -296,6 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#choose-the-writing-style" id="toc-choose-the-writing-style" class="nav-link" data-scroll-target="#choose-the-writing-style">Choose the Writing Style</a></li>
   <li><a href="#write-the-comment" id="toc-write-the-comment" class="nav-link" data-scroll-target="#write-the-comment">Write the Comment</a></li>
   </ul></li>
+  <li><a href="#reuse-shared-terminology" id="toc-reuse-shared-terminology" class="nav-link" data-scroll-target="#reuse-shared-terminology">Reuse Shared Terminology</a></li>
   <li><a href="#preview-changes" id="toc-preview-changes" class="nav-link" data-scroll-target="#preview-changes">Preview Changes</a></li>
   </ul></li>
   </ul>
@@ -402,6 +409,14 @@ Style: Instructional and approachable. Use plain language, practical examples, a
 <p>If a documentation source has leading YAML metadata, keep that metadata first and place the purpose comment immediately after it.</p>
 </section>
 </section>
+<section id="reuse-shared-terminology" class="level2">
+<h2 class="anchored" data-anchor-id="reuse-shared-terminology">Reuse Shared Terminology</h2>
+<p>Use the <a href="../../docs/glossary.html">shared glossary</a> for terminology used across the document set. Link directly to a term’s heading when its definition helps readers interpret the text. Update definitions in the shared source rather than maintain separate copies.</p>
+<p>On the website, links to glossary terms show the definition on hover or keyboard focus. Click a link to open the glossary at that term, or press Escape to dismiss the popup. If a preview is unavailable, the link still opens the glossary normally.</p>
+<p>For example, <a href="../../docs/glossary.html#station-agent">Station Agent</a> links directly to its definition:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Station Agent</span><span class="co">](/docs/glossary.md#station-agent)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Keep established term identifiers when editing headings so existing links continue to resolve.</p>
+</section>
 <section id="preview-changes" class="level2">
 <h2 class="anchored" data-anchor-id="preview-changes">Preview Changes</h2>
 <p>Use the <a href="../../docs/developer-guides/docker-preview.html">documentation preview guide</a> to set up and run a local preview. Check the rendered page as well as the source, especially after changing links, headings, tables, or navigation.</p>
@@ -411,6 +426,116 @@ Style: Instructional and approachable. Use plain language, practical examples, a
 </section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof window.tippy !== "function") return;
+
+  const glossaries = new Map();
+  const dismissPopups = [];
+
+  function loadGlossary(url) {
+    if (url.origin === window.location.origin && url.pathname === window.location.pathname) {
+      return Promise.resolve(document);
+    }
+    if (!glossaries.has(url.href)) {
+      const request = fetch(url.href)
+        .then(response => {
+          if (!response.ok) throw new Error("Glossary unavailable");
+          return response.text();
+        })
+        .then(html => new DOMParser().parseFromString(html, "text/html"))
+        .catch(error => {
+          glossaries.delete(url.href);
+          throw error;
+        });
+      glossaries.set(url.href, request);
+    }
+    return glossaries.get(url.href);
+  }
+
+  function termContent(glossary, id, url) {
+    const section = glossary.getElementById(id);
+    if (!section?.matches("section.level4")) return null;
+
+    const content = section.cloneNode(true);
+    content.removeAttribute("id");
+    for (const element of content.querySelectorAll("[id]")) element.removeAttribute("id");
+    for (const anchor of content.querySelectorAll(".anchorjs-link")) anchor.remove();
+    for (const link of content.querySelectorAll("a[href]")) {
+      link.href = new URL(link.getAttribute("href"), url).href;
+    }
+    return content;
+  }
+
+  for (const link of document.querySelectorAll("main.content a[href]")) {
+    let url;
+    let id;
+    try {
+      url = new URL(link.href);
+      if (url.origin !== window.location.origin || !url.pathname.endsWith("/docs/glossary.html") || !url.hash) {
+        continue;
+      }
+      id = decodeURIComponent(url.hash.slice(1));
+      url.hash = "";
+    } catch {
+      continue;
+    }
+
+    let active = false;
+    let loaded = false;
+    let loading = false;
+    const instance = window.tippy(link, {
+      content: "",
+      theme: "quarto",
+      maxWidth: 500,
+      placement: "bottom-start",
+      arrow: false,
+      delay: [100, 100],
+      interactive: true,
+      appendTo: () => document.body,
+      aria: { content: "describedby" },
+      trigger: "mouseenter focus",
+      onTrigger() {
+        active = true;
+      },
+      onUntrigger() {
+        active = link.matches(":hover") || document.activeElement === link;
+      },
+      onShow(popup) {
+        if (loaded) return;
+        if (!loading) {
+          loading = true;
+          loadGlossary(url)
+            .then(glossary => {
+              const content = termContent(glossary, id, url);
+              if (!content) return;
+              popup.setContent(content);
+              loaded = true;
+              if (active) popup.show();
+            })
+            .catch(() => {
+              // A failed preview must leave the ordinary glossary link usable.
+            })
+            .finally(() => {
+              loading = false;
+            });
+        }
+        return false;
+      }
+    });
+    dismissPopups.push(() => {
+      active = false;
+      instance.hide();
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      for (const dismiss of dismissPopups) dismiss();
+    }
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -818,7 +943,7 @@ Style: Instructional and approachable. Use plain language, practical examples, a
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g7e35bef</p>
+<p>Draft post-v0.0.3 gff6bf1a</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
