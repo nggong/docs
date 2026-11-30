@@ -107,6 +107,24 @@ Style: Instructional and direct. Use short steps, commands, and examples.
 If a documentation source has leading YAML metadata, keep that metadata first and place the purpose comment immediately
 after it.
 
+## Reuse Shared Terminology
+
+Use the [shared glossary](/docs/glossary.md) for terminology used across the document set.
+Link directly to a term's heading when its definition helps readers interpret the text.
+Update definitions in the shared source rather than maintain separate copies.
+
+On the website, links to glossary terms show the definition on hover or keyboard focus.
+Click a link to open the glossary at that term, or press Escape to dismiss the popup.
+If a preview is unavailable, the link still opens the glossary normally.
+
+For example, [Station Agent](/docs/glossary.md#station-agent) links directly to its definition:
+
+```markdown
+[Station Agent](/docs/glossary.md#station-agent)
+```
+
+Keep established term identifiers when editing headings so existing links continue to resolve.
+
 ## Preview Changes
 
 Use the [documentation preview guide](docker-preview.md) to set up and run a local preview.
