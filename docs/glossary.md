@@ -51,6 +51,10 @@ information allocated to its scope.
 
 ### O {#letter-o}
 
+#### Observatory {#observatory}
+
+The integrated ngGONG system that acquires, processes, preserves, and distributes solar observations. It includes the observing stations and their instruments, the central control and data systems, and the communications and supporting infrastructure needed to perform those functions.
+
 #### Observatory Control System (OCS) {#ocs}
 
 The software system responsible for coordinating and supervising operation of the ngGONG observing network.
