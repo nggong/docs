@@ -15,3 +15,6 @@ _quarto-pr-preview.yml
 
 # Python tooling cache
 __pycache__/
+
+# IDE files
+/.idea
