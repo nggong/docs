@@ -78,7 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-ee93c9f0d2205475d7b02916a53900b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-95083fb80a443a38605f69d07286a7ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -114,8 +114,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="8e7edf8c1f13af4238747b1510fb9c89" class="alert alert-warning hidden"><div class="quarto-announcement-content">
-<p>PR #28 preview — commit 1723fc52749d. Proposed changes for review.</p>
+    <div id="quarto-announcement" data-announcement-id="89652a469eca39981593d9c571986a0c" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p>PR #28 preview — commit f73d94b51619. Proposed changes for review.</p>
 </div></div>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
@@ -152,6 +152,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -208,6 +214,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </a> 
       </div>
       <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/developer-guides/contributors-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributor’s Guide</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../docs/developer-guides/authors-guide.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Author’s Guide</span></a>
+  </div>
+</li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
@@ -296,6 +314,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
+<!--
+Purpose: Explain how to install Docker and run a local preview of the documentation.
+Audience: This guide is intended for project developers and documentation contributors.
+Style: Instructional and direct. Use short steps, commands, and examples.
+-->
 <section id="install-docker-for-documentation-preview" class="level1">
 <h1>Install Docker for Documentation Preview</h1>
 <p>The local documentation preview runs in Docker. Use Docker’s <a href="https://docs.docker.com/engine/install/ubuntu/">official Ubuntu installation instructions</a> for the current prerequisites and installation procedure. This guide adds only the steps needed to run the ngGONG documentation preview.</p>
@@ -324,13 +347,126 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="start-the-preview">Start the Preview</h2>
 <p>From the root directory of this repository, start the preview server:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The first run builds the documentation image and can take several minutes. When the preview server is ready, open <a href="http://localhost:4848/" class="uri">http://localhost:4848/</a>. Press <code>Ctrl+C</code> in the terminal to stop the server.</p>
+<p>The first run builds the documentation image and can take several minutes. When the preview server is ready, open <a href="http://localhost:4848/" class="uri">http://localhost:4848/</a>.</p>
+<p>To use a different host port, such as when another checkout already uses 4848, run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> PREVIEW_PORT=4849 preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <a href="http://localhost:4849/" class="uri">http://localhost:4849/</a> for that example. Choose a different free port for each checkout. Press <code>Ctrl+C</code> in the terminal that started a preview to stop that preview.</p>
 
 
 </section>
 </section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof window.tippy !== "function") return;
+
+  const glossaries = new Map();
+  const dismissPopups = [];
+
+  function loadGlossary(url) {
+    if (url.origin === window.location.origin && url.pathname === window.location.pathname) {
+      return Promise.resolve(document);
+    }
+    if (!glossaries.has(url.href)) {
+      const request = fetch(url.href)
+        .then(response => {
+          if (!response.ok) throw new Error("Glossary unavailable");
+          return response.text();
+        })
+        .then(html => new DOMParser().parseFromString(html, "text/html"))
+        .catch(error => {
+          glossaries.delete(url.href);
+          throw error;
+        });
+      glossaries.set(url.href, request);
+    }
+    return glossaries.get(url.href);
+  }
+
+  function termContent(glossary, id, url) {
+    const section = glossary.getElementById(id);
+    if (!section?.matches("section.level4")) return null;
+
+    const content = section.cloneNode(true);
+    content.removeAttribute("id");
+    for (const element of content.querySelectorAll("[id]")) element.removeAttribute("id");
+    for (const anchor of content.querySelectorAll(".anchorjs-link")) anchor.remove();
+    for (const link of content.querySelectorAll("a[href]")) {
+      link.href = new URL(link.getAttribute("href"), url).href;
+    }
+    return content;
+  }
+
+  for (const link of document.querySelectorAll("main.content a[href]")) {
+    let url;
+    let id;
+    try {
+      url = new URL(link.href);
+      if (url.origin !== window.location.origin || !url.pathname.endsWith("/docs/glossary.html") || !url.hash) {
+        continue;
+      }
+      id = decodeURIComponent(url.hash.slice(1));
+      url.hash = "";
+    } catch {
+      continue;
+    }
+
+    let active = false;
+    let loaded = false;
+    let loading = false;
+    const instance = window.tippy(link, {
+      content: "",
+      theme: "quarto",
+      maxWidth: 500,
+      placement: "bottom-start",
+      arrow: false,
+      delay: [100, 100],
+      interactive: true,
+      appendTo: () => document.body,
+      aria: { content: "describedby" },
+      trigger: "mouseenter focus",
+      onTrigger() {
+        active = true;
+      },
+      onUntrigger() {
+        active = link.matches(":hover") || document.activeElement === link;
+      },
+      onShow(popup) {
+        if (loaded) return;
+        if (!loading) {
+          loading = true;
+          loadGlossary(url)
+            .then(glossary => {
+              const content = termContent(glossary, id, url);
+              if (!content) return;
+              popup.setContent(content);
+              loaded = true;
+              if (active) popup.show();
+            })
+            .catch(() => {
+              // A failed preview must leave the ordinary glossary link usable.
+            })
+            .finally(() => {
+              loading = false;
+            });
+        }
+        return false;
+      }
+    });
+    dismissPopups.push(() => {
+      active = false;
+      instance.hide();
+    });
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      for (const dismiss of dismissPopups) dismiss();
+    }
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -738,7 +874,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g1723fc5</p>
+<p>Draft post-v0.0.3 gf73d94b</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
