@@ -21,6 +21,7 @@ website:
     collapse-level: 2
     contents:
       - index.md
+      - docs/glossary.md
       - section: Software Development Plan
         href: docs/software-development-plan.qmd
         contents:
@@ -32,6 +33,8 @@ website:
           - docs/design/software-conceptual-design.qmd
       - section: docs/developer-guides/index.md
         contents:
+          - docs/developer-guides/contributors-guide.md
+          - docs/developer-guides/authors-guide.md
           - section: How-Tos
             contents:
               - docs/developer-guides/acli.md
@@ -59,3 +62,4 @@ format:
     toc: true
     number-sections: false
     code-copy: true
+    include-after-body: assets/glossary-popups.html
