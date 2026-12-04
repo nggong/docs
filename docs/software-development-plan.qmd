@@ -395,6 +395,10 @@ Promotion to an operational environment is a controlled deployment decision; it
 is not the same as passing continuous integration or publishing a build
 artifact.
 
+Release and deployment plans for all software areas shall address preventing
+further deployment of unsafe releases and safe recovery of affected systems and
+data.
+
 For additional details about the various work products see their specific release
 and deployment management plans:
 
@@ -713,8 +717,10 @@ responsibilities, and verification evidence needed to support that process.
   updates, interface changes, security updates, configuration changes, and
   compatibility with deployed hardware, site systems, and data-processing
   environments.
-- Transition planning should identify which software components are maintained
-  by ngGONG staff, contractors, vendors, or operations personnel.
+- Transition planning shall identify an accountable maintainer for each software component.
+- Each maintainer shall monitor and address software vulnerabilities and manage
+  security updates in accordance with applicable cybersecurity requirements.
+- Transition planning shall address software support, backup, and recovery responsibilities.
 - Operations-facing software should support controlled update, rollback,
   recovery, and configuration-management practices appropriate to its role and
   risk.
