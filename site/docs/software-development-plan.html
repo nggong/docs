@@ -276,7 +276,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#hls---scs" id="toc-hls---scs" class="nav-link" data-scroll-target="#hls---scs">HLS - SCS</a></li>
   </ul></li>
   <li><a href="#defect-and-issue-management" id="toc-defect-and-issue-management" class="nav-link" data-scroll-target="#defect-and-issue-management">Defect and Issue Management</a></li>
-  <li><a href="#cybersecurity-coordination" id="toc-cybersecurity-coordination" class="nav-link" data-scroll-target="#cybersecurity-coordination">Cybersecurity Coordination</a></li>
+  <li><a href="#cybersecurity-in-software-development" id="toc-cybersecurity-in-software-development" class="nav-link" data-scroll-target="#cybersecurity-in-software-development">Cybersecurity in Software Development</a>
+  <ul class="collapse">
+  <li><a href="#allocation-and-documentation" id="toc-allocation-and-documentation" class="nav-link" data-scroll-target="#allocation-and-documentation">Allocation and Documentation</a></li>
+  <li><a href="#development-and-security-review" id="toc-development-and-security-review" class="nav-link" data-scroll-target="#development-and-security-review">Development and Security Review</a></li>
+  <li><a href="#build-and-release-security" id="toc-build-and-release-security" class="nav-link" data-scroll-target="#build-and-release-security">Build and Release Security</a></li>
+  <li><a href="#findings-and-operational-support" id="toc-findings-and-operational-support" class="nav-link" data-scroll-target="#findings-and-operational-support">Findings and Operational Support</a></li>
+  </ul></li>
   <li><a href="#transition-to-operations-and-software-maintenance" id="toc-transition-to-operations-and-software-maintenance" class="nav-link" data-scroll-target="#transition-to-operations-and-software-maintenance">Transition to Operations and Software Maintenance</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/nggong/docs/edit/main/docs/software-development-plan.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/main/docs/software-development-plan.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="../_pdf/docs/software-development-plan.pdf"><i class="bi bi-link-45deg"></i>Download PDF</a></li></ul></div></nav>
@@ -303,6 +309,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<!--
+Purpose: Describe the common software development approach and responsibilities for ngGONG High Level Software, Controls,
+and the Data Management System, supporting Conceptual Design Review and later use as a working standard.
+Detailed designs and procedures belong in supporting documents.
+Audience: Design reviewers assessing the development approach, and software teams applying and refining the plan.
+Style: Precise, plain language combining normative obligations with descriptive context and rationale.
+Use "shall" for mandatory commitments, and keep detail appropriate to the design stage and the plan's scope.
+-->
 <section id="purpose-and-scope" class="level2">
 <h2 class="anchored" data-anchor-id="purpose-and-scope">Purpose and Scope</h2>
 <p>The Software Development Plan (SDP) describes the project-level approach for planning, developing, controlling, integrating, verifying, releasing, and maintaining software for the Next-Generation Ground-based Solar Observing Network (ngGONG).</p>
@@ -383,6 +397,7 @@ ul.task-list li input[type="checkbox"] {
 <p>ngGONG release and deployment practices will identify what software was built, what combination of artifacts was qualified, what release is approved for deployment, and what release is installed in each environment or station. Release and deployment details may differ across High Level Software, Controls, and the Data Management System because those systems have different runtime models, hardware dependencies, operational constraints, and deployment mechanisms.</p>
 <p>Release processes should separate build identity, artifact identity, release identity, and deployment state. A build identifies the output of one component build. An artifact identifies immutable content, such as a container image digest or published package. A release identifies a tested composition of artifacts and deployment configuration. Deployment state identifies the release approved or installed for a specific environment, channel, or station.</p>
 <p>Released software should be traceable to source revisions, dependency versions, build records, configuration revisions, verification evidence, and deployment records. Promotion to an operational environment is a controlled deployment decision; it is not the same as passing continuous integration or publishing a build artifact.</p>
+<p>Release and deployment plans for all software areas shall address preventing further deployment of unsafe releases and safe recovery of affected systems and data.</p>
 <p>For additional details about the various work products see their specific release and deployment management plans:</p>
 <ul>
 <li>Controls
@@ -428,15 +443,32 @@ ul.task-list li input[type="checkbox"] {
 <p>Fixed defects should include regression tests or other verification evidence where practical. Known limitations, accepted defects, deferred fixes, and waivers should be recorded when they affect delivered software, operations, interfaces, or long-term maintenance. Defect history should be preserved well enough to support release decisions, operational troubleshooting, and maintenance planning.</p>
 <p>Software defects should be escalated into project-level risk management, configuration management, or change-control processes when their impact warrants project-level handling. Recurring or systemic defects should be treated as evidence that requirements, design, tests, tooling, or operational procedures may need improvement.</p>
 </section>
-<section id="cybersecurity-coordination" class="level2">
-<h2 class="anchored" data-anchor-id="cybersecurity-coordination">Cybersecurity Coordination</h2>
-<ul>
-<li>Cybersecurity requirements, controls, assessment expectations, and incident-response procedures are defined through project-level cybersecurity or systems engineering processes, not by this Software Development Plan.</li>
-<li>Software teams coordinate with the project cybersecurity owner to apply applicable requirements to repositories, dependencies, continuous integration and deployment mechanisms, credentials, network interfaces, logging, and operational software.</li>
-<li>Software designs and releases identify security-relevant assumptions or dependencies where they affect architecture, interfaces, deployment, or operations.</li>
-<li>Cybersecurity findings that require software changes are tracked through the selected software issue-tracking process, with escalation to project-level risk management or change control when warranted.</li>
-<li>Detailed security control selection, threat analysis, authorization, vulnerability management policy, and incident-response procedures are owned by the responsible cybersecurity lead or team.</li>
-</ul>
+<section id="cybersecurity-in-software-development" class="level2">
+<h2 class="anchored" data-anchor-id="cybersecurity-in-software-development">Cybersecurity in Software Development</h2>
+<p>ngGONG software development shall follow applicable National Solar Observatory (NSO) cybersecurity policies and the controls allocated through the approved ngGONG Cybersecurity Implementation Plan and Cybersecurity Control Allocation Plan. The project approach uses the Trusted CI Framework and Center for Internet Security (CIS) Controls v8.1. The allocation plan identifies inherited, shared, project, and supplier responsibilities, applicability decisions, and approved exceptions. Applicable National Science Foundation guidance and award obligations are addressed through project cybersecurity governance.</p>
+<section id="allocation-and-documentation" class="level3">
+<h3 class="anchored" data-anchor-id="allocation-and-documentation">Allocation and Documentation</h3>
+<p>This section defines the common software development practices needed to implement allocated cybersecurity controls within the scope of this SDP. It supplements the general practices in <a href="#coding-standards-and-review-practices">Coding Standards and Review Practices</a>, <a href="#build-integration-and-continuous-integration">Build, Integration, and Continuous Integration</a>, and <a href="#release-and-deployment-management">Release and Deployment Management</a>.</p>
+<p>Product security behavior shall be specified in the applicable DRDs and interface definitions. Architecture and design documents shall describe the trust boundaries, identities, authorization, privileged and remote access, credential handling, security events, and recovery mechanisms that implement those requirements. Verification plans and test procedures shall define the methods, acceptance criteria, and evidence for verifying the allocated product requirements. Software leads shall ensure that cybersecurity responsibilities allocated to their teams are traceable to the applicable requirements, designs, development practices, and verification evidence. Shared infrastructure and enterprise controls shall retain their assigned owners.</p>
+<p>Developer guides and repository documentation shall describe how developers perform the practices defined here, including review steps, required checks, credential handling, finding disposition, and evidence retention. The current developer guides cover commit signing and parts of package publishing and credential handling; they do not yet provide a complete secure development procedure. Detailed tools and repository procedures remain to be defined as implementation technologies are selected. Software leads shall ensure that the applicable procedures are documented before they are used for controlled software delivery.</p>
+</section>
+<section id="development-and-security-review" class="level3">
+<h3 class="anchored" data-anchor-id="development-and-security-review">Development and Security Review</h3>
+<p>Changes that affect authentication, authorization, credentials, trust boundaries, externally accessible interfaces, or build and release controls shall receive a documented security review. Changes that affect incident isolation or safety protection shall also receive this review. The responsible software lead shall designate a reviewer with relevant expertise who is independent of the change author. The security review may form part of the normal code or design review. It shall assess the effect on allocated security requirements, access and privilege boundaries, protected information, and failure and recovery behavior, as applicable to the change. The review record shall identify the reviewer, findings, their disposition, and any required verification. The lead shall involve NSO cybersecurity when a change affects shared controls, requires policy interpretation, or needs an exception.</p>
+<p>Repositories, build systems, and release mechanisms shall protect privileged access and credentials. Software teams shall keep secrets out of source code, ordinary configuration, logs, and release artifacts, and use credential mechanisms consistent with applicable NSO policies. Teams shall maintain dependency information and check third-party software and dependencies for known vulnerabilities. Required security checks, their execution points, and their results shall be identified in repository documentation and build or review records.</p>
+</section>
+<section id="build-and-release-security" class="level3">
+<h3 class="anchored" data-anchor-id="build-and-release-security">Build and Release Security</h3>
+<p>Continuous integration and verification plans shall include security checks appropriate to the product, its risks, and its allocated controls. Security verification shall test permitted and denied behavior where access controls are allocated, together with applicable trust boundaries, credential handling, audit events, and recovery behavior. Assessment of controllers, safety equipment, and other specialized systems shall be coordinated with their owners and NSO IT to protect observing and safety functions.</p>
+<p>Operational releases shall be traceable to source revisions, build records, dependency versions, and configuration revisions. Software and dependency inventories may be provided through a Software Bill of Materials (SBOM), build metadata, or equivalent controlled records. Release records shall reference this evidence and any required artifact provenance. The evidence may be retained with component artifacts and linked from a system release manifest.</p>
+<p>Release qualification shall evaluate required security tests, vulnerability findings, and artifact integrity and provenance against approved acceptance criteria. A release that fails those criteria shall not be promoted without an approved exception. Subsystem release and deployment plans shall define how these checks and records fit into component builds, system qualification, promotion, deployment, and recovery. Security acceptance criteria and release gates remain to be agreed through project and NSO cybersecurity governance before operational release qualification.</p>
+<p>For the SCS, see the release plan’s <a href="../docs/hls/scs/release-and-deployment-management.html#artifact-management">Artifact Management</a>, <a href="../docs/hls/scs/release-and-deployment-management.html#release-manifest-contents">Release Manifest Contents</a>, and <a href="../docs/hls/scs/release-and-deployment-management.html#qualification-and-promotion">Qualification and Promotion</a> sections.</p>
+</section>
+<section id="findings-and-operational-support" class="level3">
+<h3 class="anchored" data-anchor-id="findings-and-operational-support">Findings and Operational Support</h3>
+<p>Software security findings shall be recorded through the software issue-tracking process with an affected asset or version, an accountable owner, severity and impact, and disposition. Teams shall verify remediation in the affected software or deployed configuration. Remediation time frames shall follow criteria approved through project and NSO cybersecurity governance; software-specific time frames remain to be defined. Exceptions to binding controls shall use the applicable NSO approval process and be linked to affected requirements, configuration, and risk records.</p>
+<p>Software and maintenance plans shall address security updates, credential changes, relevant audit events, incident evidence, controlled isolation, and restoration from approved software and configuration. These activities shall preserve independent Safety Interlock System (SIS) protection and defined station-local safe or degraded behavior during loss or isolation of central services. The NSO incident-response process governs cybersecurity incidents. Project and subsystem procedures shall define the software actions, responsibilities, and verification evidence needed to support that process.</p>
+</section>
 </section>
 <section id="transition-to-operations-and-software-maintenance" class="level2">
 <h2 class="anchored" data-anchor-id="transition-to-operations-and-software-maintenance">Transition to Operations and Software Maintenance</h2>
@@ -445,7 +477,9 @@ ul.task-list li input[type="checkbox"] {
 <li>Software delivered for operations should include the documentation, build records, release records, configuration information, verification evidence, and known-issue records needed to support operational use and maintenance.</li>
 <li>Operational software should provide appropriate observability, including logs, status, health information, metrics, alarms, or diagnostics needed for troubleshooting and maintenance.</li>
 <li>Software maintenance planning should address defect correction, dependency updates, interface changes, security updates, configuration changes, and compatibility with deployed hardware, site systems, and data-processing environments.</li>
-<li>Transition planning should identify which software components are maintained by ngGONG staff, contractors, vendors, or operations personnel.</li>
+<li>Transition planning shall identify an accountable maintainer for each software component.</li>
+<li>Each maintainer shall monitor and address software vulnerabilities and manage security updates in accordance with applicable cybersecurity requirements.</li>
+<li>Transition planning shall address software support, backup, and recovery responsibilities.</li>
 <li>Operations-facing software should support controlled update, rollback, recovery, and configuration-management practices appropriate to its role and risk.</li>
 <li>Lessons learned from integration, commissioning, and early operations should feed back into requirements, design, tests, documentation, and maintenance priorities.</li>
 </ul>
@@ -971,7 +1005,7 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g1113cfb</p>
+<p>Draft post-v0.0.3 g90f46f6</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
