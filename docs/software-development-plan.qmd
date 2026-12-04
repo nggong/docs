@@ -7,6 +7,15 @@ format:
         href: ../_pdf/docs/software-development-plan.pdf
 ---
 
+<!--
+Purpose: Describe the common software development approach and responsibilities for ngGONG High Level Software, Controls,
+and the Data Management System, supporting Conceptual Design Review and later use as a working standard.
+Detailed designs and procedures belong in supporting documents.
+Audience: Design reviewers assessing the development approach, and software teams applying and refining the plan.
+Style: Precise, plain language combining normative obligations with descriptive context and rationale.
+Use "shall" for mandatory commitments, and keep detail appropriate to the design stage and the plan's scope.
+-->
+
 ## Purpose and Scope
 
 The Software Development Plan (SDP) describes the project-level approach for
