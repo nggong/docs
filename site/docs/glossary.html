@@ -260,11 +260,16 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#terms" id="toc-terms" class="nav-link active" data-scroll-target="#terms">Terms</a>
   <ul class="collapse">
+  <li><a href="#letter-a" id="toc-letter-a" class="nav-link" data-scroll-target="#letter-a">A</a></li>
+  <li><a href="#letter-c" id="toc-letter-c" class="nav-link" data-scroll-target="#letter-c">C</a></li>
   <li><a href="#letter-d" id="toc-letter-d" class="nav-link" data-scroll-target="#letter-d">D</a></li>
+  <li><a href="#letter-h" id="toc-letter-h" class="nav-link" data-scroll-target="#letter-h">H</a></li>
   <li><a href="#letter-i" id="toc-letter-i" class="nav-link" data-scroll-target="#letter-i">I</a></li>
+  <li><a href="#letter-l" id="toc-letter-l" class="nav-link" data-scroll-target="#letter-l">L</a></li>
   <li><a href="#letter-m" id="toc-letter-m" class="nav-link" data-scroll-target="#letter-m">M</a></li>
   <li><a href="#letter-o" id="toc-letter-o" class="nav-link" data-scroll-target="#letter-o">O</a></li>
   <li><a href="#letter-s" id="toc-letter-s" class="nav-link" data-scroll-target="#letter-s">S</a></li>
+  <li><a href="#letter-t" id="toc-letter-t" class="nav-link" data-scroll-target="#letter-t">T</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/nggong/docs/edit/main/docs/glossary.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/main/docs/glossary.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -300,6 +305,20 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <p>Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management, and safety. System definitions describe functional responsibilities; detailed allocations are established by the applicable requirements and interfaces.</p>
 <section id="terms" class="level2">
 <h2 class="anchored" data-anchor-id="terms">Terms</h2>
+<section id="letter-a" class="level3">
+<h3 class="anchored" data-anchor-id="letter-a">A</h3>
+<section id="activity" class="level4">
+<h4 class="anchored" data-anchor-id="activity">Activity</h4>
+<p>The task or operation an entity is currently performing, such as acquiring an exposure, slewing to a target, or transferring a data product.</p>
+</section>
+</section>
+<section id="letter-c" class="level3">
+<h3 class="anchored" data-anchor-id="letter-c">C</h3>
+<section id="condition" class="level4">
+<h4 class="anchored" data-anchor-id="condition">Condition</h4>
+<p>An observed or inferred circumstance relevant to operation, such as a wind limit being exceeded, a timing reference being lost, or an interlock being active. A condition can trigger a state transition or affect a health assessment.</p>
+</section>
+</section>
 <section id="letter-d" class="level3">
 <h3 class="anchored" data-anchor-id="letter-d">D</h3>
 <section id="dms" class="level4">
@@ -311,11 +330,29 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <p>A document specifying requirements allocated to a system or subsystem, including software and controls. It defines what that system or subsystem is required to accomplish and the constraints it must satisfy.</p>
 </section>
 </section>
+<section id="letter-h" class="level3">
+<h3 class="anchored" data-anchor-id="letter-h">H</h3>
+<section id="health" class="level4">
+<h4 class="anchored" data-anchor-id="health">Health</h4>
+<p>An assessment of an entity’s current ability to perform its allocated functions, including any degradation or loss of capability.</p>
+</section>
+</section>
 <section id="letter-i" class="level3">
 <h3 class="anchored" data-anchor-id="letter-i">I</h3>
+<section id="identity" class="level4">
+<h4 class="anchored" data-anchor-id="identity">Identity</h4>
+<p>The information that distinguishes a particular entity, instance, or version from others. Examples include a station identifier, an instrument serial number, a software build identifier, and a configuration revision.</p>
+</section>
 <section id="icd" class="level4">
 <h4 class="anchored" data-anchor-id="icd">Interface Control Document (ICD)</h4>
 <p>A document defining the contract between interacting systems or components. It specifies the responsibilities and technical details needed for the participating systems or components to work together.</p>
+</section>
+</section>
+<section id="letter-l" class="level3">
+<h3 class="anchored" data-anchor-id="letter-l">L</h3>
+<section id="lifecycle-status" class="level4">
+<h4 class="anchored" data-anchor-id="lifecycle-status">Lifecycle Status</h4>
+<p>The current stage or outcome of a particular item or operation as it progresses through a defined sequence. For example, a command may be accepted, executing, completed, or failed.</p>
 </section>
 </section>
 <section id="letter-m" class="level3">
@@ -337,7 +374,7 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="operational-activity" class="level4">
 <h4 class="anchored" data-anchor-id="operational-activity">Operational Activity</h4>
-<p>The high-level work currently being performed by a system, subsystem, or component. Operational activity is distinct from operational state and from detailed execution status.</p>
+<p>The high-level <a href="#activity">activity</a> reported for a system, subsystem, or component.</p>
 </section>
 <section id="oad" class="level4">
 <h4 class="anchored" data-anchor-id="oad">Operational Architecture Document (OAD)</h4>
@@ -349,11 +386,19 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="operational-health" class="level4">
 <h4 class="anchored" data-anchor-id="operational-health">Operational Health</h4>
-<p>The ability of a system, subsystem, or component to perform its allocated functions under current conditions. Operational health is distinct from operational state and activity.</p>
+<p>The <a href="#health">health</a> reported for a system, subsystem, or component under current operating conditions.</p>
 </section>
 <section id="operational-policy" class="level4">
 <h4 class="anchored" data-anchor-id="operational-policy">Operational Policy</h4>
 <p>A controlled rule or set of rules governing operational decisions and responses within the allocated scope of a system, subsystem, or component. Operational policies define the conditions under which activities may start, continue, change, or stop.</p>
+</section>
+<section id="operational-state" class="level4">
+<h4 class="anchored" data-anchor-id="operational-state">Operational State</h4>
+<p>The current <a href="#state">state</a> of a system, subsystem, or component within its defined operational state model.</p>
+</section>
+<section id="operationally-significant" class="level4">
+<h4 class="anchored" data-anchor-id="operationally-significant">Operationally Significant</h4>
+<p>Describes information, behavior, or a condition whose loss, delay, corruption, incompatibility, or incorrect interpretation could materially affect observation execution, readiness, safety-related decisions, fault diagnosis or recovery, data quality, operator awareness, or the ability to trace commands and their outcomes.</p>
 </section>
 </section>
 <section id="letter-s" class="level3">
@@ -366,6 +411,10 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h4 class="anchored" data-anchor-id="srd">Science Requirements Document (SRD)</h4>
 <p>A document specifying the science drivers, performance requirements, and science-data-product requirements for ngGONG. It provides the science basis for requirements allocated to the observatory’s systems.</p>
 </section>
+<section id="state" class="level4">
+<h4 class="anchored" data-anchor-id="state">State</h4>
+<p>A discrete condition of an entity within a defined model. The model specifies the allowed states, what each state means, and the rules for moving between them.</p>
+</section>
 <section id="station" class="level4">
 <h4 class="anchored" data-anchor-id="station">Station</h4>
 <p>The observing facility at one of the ngGONG sites, including its building, instrumentation, and support equipment.</p>
@@ -377,6 +426,18 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <section id="scs" class="level4">
 <h4 class="anchored" data-anchor-id="scs">Station Control System (SCS)</h4>
 <p>The software system responsible for coordinated and autonomous operation of an individual ngGONG observing station. It carries out station-level coordination within its allocated authority and interface boundaries as part of the observatory software.</p>
+</section>
+<section id="status" class="level4">
+<h4 class="anchored" data-anchor-id="status">Status</h4>
+<p>A description of an entity’s current condition based on one or more reported or derived values.</p>
+<p>The Canonical SCS Operational Status consists of <a href="#operational-state">Operational State</a>, <a href="#activity">Activity</a>, and <a href="#health">Health</a>.</p>
+</section>
+</section>
+<section id="letter-t" class="level3">
+<h3 class="anchored" data-anchor-id="letter-t">T</h3>
+<section id="target" class="level4">
+<h4 class="anchored" data-anchor-id="target">Target / Setpoint</h4>
+<p>A <strong>target</strong> is the desired value or position a system is directed to attain or maintain. A <strong>requested target</strong> is the value submitted to the receiving system. An <strong>accepted target</strong> is the value that system has agreed to use. A <strong>setpoint</strong> is the reference value a controller uses to regulate a controlled quantity.</p>
 
 
 </section>
@@ -901,7 +962,7 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 gd711e2f</p>
+<p>Draft post-v0.0.3 g17fa5c1</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
