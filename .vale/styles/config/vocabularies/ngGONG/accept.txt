@@ -28,6 +28,7 @@ rulesets
 runbooks
 runtimes
 SBOMs
+[Ss]etpoint
 shortcode
 TinyTeX
 triaged
