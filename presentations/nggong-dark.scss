@@ -1,0 +1,88 @@
+/*
+ * Full dark-mode variation of the ngGONG presentation theme.
+ *
+ * Use this theme in a presentation's front matter when all slides should use
+ * the dark treatment. Individual dark slides can use {.dark} with the normal
+ * nggong.scss theme.
+ */
+
+/*-- scss:defaults --*/
+
+@import "nggong.scss";
+
+/*-- scss:rules --*/
+
+body.reveal-viewport {
+  background-color: $nggong-teal-dark;
+}
+
+.reveal {
+  background: $nggong-teal-dark;
+  color: #ffffff;
+
+  .slides {
+    background: $nggong-teal-dark;
+  }
+
+  .slides section.slide {
+    background: $nggong-teal-dark;
+    color: #ffffff;
+
+    blockquote {
+      color: #f4f7f6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: #ffffff;
+    }
+
+    h2 {
+      border-bottom-color: $nggong-gold;
+    }
+
+    a {
+      color: lighten($nggong-cyan, 20%);
+    }
+
+    code {
+      color: lighten($nggong-gold, 15%);
+    }
+
+    pre,
+    pre code,
+    div.sourceCode {
+      background: $nggong-teal;
+      border-color: $nggong-muted;
+      color: #ffffff;
+    }
+
+    code.sourceCode > span {
+      color: #f4f7f6;
+    }
+
+    code span.fu,
+    code span.co,
+    code span.cv {
+      color: lighten($nggong-gold, 15%);
+    }
+  }
+
+  .slides section#title-slide {
+    background: linear-gradient(135deg, $nggong-teal 0%, $nggong-teal-dark 100%);
+    color: #ffffff;
+
+    h1,
+    h2,
+    h3,
+    .subtitle,
+    .author,
+    .date {
+      color: #ffffff;
+    }
+  }
+}

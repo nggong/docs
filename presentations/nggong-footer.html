@@ -1,0 +1,56 @@
+<script>
+// Build the template-style footer from the title and date in the YAML header.
+(function () {
+  function addFooter() {
+    const reveal = document.querySelector(".reveal");
+    const titleSlide = document.querySelector("#title-slide");
+
+    if (!reveal || document.querySelector(".nggong-footer")) {
+      return;
+    }
+
+    const title = titleSlide?.querySelector("h1")?.textContent?.trim() ||
+      document.title.replace(/^.*?–\s*/, "");
+    const date = titleSlide?.querySelector(".date")?.textContent?.trim() || "";
+    // Preserve the site base path when published below a prefix such as /docs.
+    const siteRoot = window.location.pathname.match(/^(.*)\/presentations(?:\/|$)/)?.[1] || "";
+    const logo = `${siteRoot}/assets/NSF-ngGONG-Logo.png`;
+
+    const footer = document.createElement("div");
+    footer.className = "nggong-footer";
+    footer.setAttribute("aria-label", "Presentation footer");
+    footer.innerHTML = `
+      <span class="nggong-footer__logo nggong-footer__logo--left">
+        <img src="${logo}" alt="NSF and ngGONG">
+      </span>
+      <span class="nggong-footer__text">
+        <span class="nggong-footer__title"></span>
+        <span class="nggong-footer__date"></span>
+      </span>
+      <span class="nggong-footer__logo nggong-footer__logo--right">
+        <img src="${logo}" alt="NSF and ngGONG">
+      </span>`;
+
+    footer.querySelector(".nggong-footer__title").textContent = title;
+    footer.querySelector(".nggong-footer__date").textContent = date;
+    reveal.appendChild(footer);
+  }
+
+  function updateViewportBackground(event) {
+    const slide = event?.currentSlide || window.Reveal?.getCurrentSlide?.();
+    const isDark = slide?.matches("#title-slide, .dark") || false;
+    document.body.classList.toggle("nggong-dark-viewport", isDark);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addFooter);
+  } else {
+    addFooter();
+  }
+
+  if (window.Reveal) {
+    Reveal.on("ready", updateViewportBackground);
+    Reveal.on("slidechanged", updateViewportBackground);
+  }
+})();
+</script>

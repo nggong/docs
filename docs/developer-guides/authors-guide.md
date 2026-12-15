@@ -72,8 +72,9 @@ An informational overview does not need normative language to explain the docume
 ### Write the Comment
 
 Record the purpose, audience, and style in a comment at the top of the documentation source.
-PAS comments apply only to Markdown (`.md`) and Quarto (`.qmd`) sources that form the
+PAS comments are required for Markdown (`.md`) and Quarto (`.qmd`) sources that form the
 document set, including landing pages, guides, formal documents, and included document sections.
+Presentation decks are exempt from the PAS comment requirement.
 Configuration files such as `_quarto-website.yml`, scripts, build files, templates, and agent instruction files are outside
 this scope, even when a support file uses Markdown.
 

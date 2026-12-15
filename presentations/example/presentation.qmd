@@ -1,0 +1,85 @@
+---
+title: "How to Make a Quarto Presentation"
+subtitle: "How I Learned to Stop Worrying and Love Markdown"
+author: "John Hubbard"
+date: "2026-11-02"
+format:
+  revealjs:
+    theme: ../nggong.scss
+---
+
+# Introduction
+
+- Quarto (the website tool) supports presentations
+- You write a single .qmd file with the content you want
+- You can add images and code blocks
+- Quarto turns it into a slide show
+- Anyone can run/view from nggong.github.io/docs
+- If you have the local repo
+  - `make preview`
+  - Open the [example deck in the local preview](http://localhost:4848/presentations/example/presentation.html)
+
+## Add a Header
+
+Save each deck in a subdirectory of `presentations/`, such as `presentations/my-talk/presentation.qmd`.
+Use `../nggong.scss` for that location. For deeper directories, adjust the path relative to the deck.
+
+```yaml
+---
+title: "How to Make a Quarto Presentation"
+subtitle: "How I Learned to Stop Worrying and Love Markdown"
+author: "John Hubbard"
+date: "2026-11-02"
+format:
+  revealjs:
+    theme: ../nggong.scss
+---
+```
+
+
+## Add Slide Content
+- Add content as plain markdown
+- This slide is just:
+
+::: {.fragment}
+````markdown
+## Add Slide Content
+- Add content as plain markdown
+- This slide is just:
+
+  ```
+  ## Add Slide Content
+  - Add content as plain markdown
+  - This slide is just:
+    ```
+    ## Add Slide Content
+    - Add content as plain markdown
+    - This slide is just:
+
+    ```
+    `` On no we've gone recursive!!!
+  ```
+````
+:::
+
+## Dark-mode slides {.dark}
+
+- Add the `.dark` class to a slide heading:
+
+> ````markdown
+> ## Dark-mode slides {.dark}
+>
+> This slide uses the dark ngGONG treatment.
+> ````
+
+- Use `format: nggong-dark-revealjs` for an all-dark deck in a subdirectory of `presentations/`.
+
+> ```yaml
+> ---
+> title: "How to Make a Quarto Presentation"
+> subtitle: "How I Learned to Stop Worrying and Love Markdown"
+> author: "John Hubbard"
+> date: "2026-11-02"
+> format: nggong-dark-revealjs
+> ---
+> ```
