@@ -15,7 +15,7 @@ format:
 - You can add images and code blocks
 - Quarto turns it into a slide show
 - Anyone can run/view from nggong.github.io/docs
-- If you have the local repo
+- If you have the local repository
   - `make preview`
   - Open the [example deck in the local preview](http://localhost:4848/presentations/example/presentation.html)
 
