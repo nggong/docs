@@ -9,19 +9,16 @@ Style: Informational and descriptive. Use short summaries and links to the relev
 These guides provide practical instructions for tools and workflows used by ngGONG software developers.
 They describe recommended practices unless a guide identifies a project requirement.
 
-## Guides
-
-- [Contributor's Guide](contributors-guide.md)
 - [Author's Guide](authors-guide.md)
+- [Contributor's Guide](contributors-guide.md)
+
+## How-Tos
+
 - [Install and Use Atlassian CLI](acli.md)
 - [Install Docker for Documentation Preview](docker-preview.md)
 - [Set Up Git Commit Signing](git-commit-signing.md)
 - [Get GitHub Notifications in Slack](github-notifications-in-slack.md)
-
-### Cross-Repository Changes
-
 - [Developer Workflow for Cross-Repository Library Changes](../developer/developer-workflow-cross-repository-library-changes.md)
-- [GitHub Automation for Cross-Repository Library Changes](../developer/github-cross-repository-library-workflows.md)
 
 ## Improve These Guides
 
