@@ -36,6 +36,10 @@ website:
         href: docs/design/index.md
         contents:
           - docs/design/software-conceptual-design.qmd
+      - section: Tech Notes
+        href: docs/tech-notes/index.md
+        contents:
+          - docs/tech-notes/agile-for-nggong-software.md
       - section: docs/developer-guides/index.md
         contents:
           - docs/developer-guides/authors-guide.md
