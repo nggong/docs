@@ -1,0 +1,9 @@
+title: ngGONG Dark Presentations
+version: 1.0.0
+contributes:
+  formats:
+    revealjs:
+      theme: ../../presentations/nggong-dark.scss
+      width: 1600
+      height: 900
+      transition: fade

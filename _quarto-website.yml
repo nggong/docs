@@ -5,8 +5,10 @@ project:
     - index.md
     - "docs/**/*.md"
     - "docs/**/*.qmd"
+    - "presentations/**/*.qmd"
   resources:
     - _pdf/
+    - assets/NSF-ngGONG-Logo.png
 
 website:
   title: "ngGONG Software Documentation"

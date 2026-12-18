@@ -40,7 +40,7 @@ image:
 	docker build --build-arg QUARTO_IMAGE=$(QUARTO_IMAGE) --tag $(DOCS_IMAGE) .
 
 html: pdf
-	$(DOCKER_RUN) quarto render --profile $(HTML_PROFILE) --to html
+	$(DOCKER_RUN) quarto render --profile $(HTML_PROFILE)
 
 pdf: $(QUARTO_HOME)/.tinytex-ready version
 	$(DOCKER_RUN) quarto render --profile $(PDF_PROFILE) --to pdf --output-dir $(PDF_OUTPUT_DIR)

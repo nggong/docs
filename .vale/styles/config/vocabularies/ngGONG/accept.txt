@@ -25,6 +25,7 @@ PR's
 protobuf
 Quarto
 reachability
+repo
 ruleset
 rulesets
 runbooks

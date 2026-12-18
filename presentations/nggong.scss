@@ -1,0 +1,284 @@
+/*
+ * ngGONG presentation theme
+ *
+ * The palette and typography are derived from the ngGONG PowerPoint slide
+ * template.  Content slides intentionally remain light and open so that the
+ * theme does not constrain diagrams, screenshots, or code examples.
+ */
+
+/*-- scss:defaults --*/
+
+$nggong-teal: #00665f;
+$nggong-teal-dark: #00534e;
+$nggong-navy: #000020;
+$nggong-blue: #4285f4;
+$nggong-gold: #ffab40;
+$nggong-orange: #ff6f1e;
+$nggong-cyan: #00bde3;
+$nggong-muted: #667b98;
+
+$heading-font: "Host Grotesk", "Arial", sans-serif;
+$body-font: "Inter", "Arial", sans-serif;
+
+/*-- scss:rules --*/
+
+body.reveal-viewport {
+  background-color: #ffffff;
+}
+
+body.reveal-viewport.nggong-dark-viewport {
+  background-color: $nggong-teal-dark;
+}
+
+body.reveal-viewport.nggong-dark-viewport .reveal,
+body.reveal-viewport.nggong-dark-viewport .reveal .slides {
+  background-color: $nggong-teal-dark;
+}
+
+.reveal {
+  color: $nggong-navy;
+  font-family: $body-font;
+  font-size: 30px;
+  letter-spacing: 0;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: $nggong-navy;
+    font-family: $heading-font;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-transform: none;
+  }
+
+  h2 {
+    border-bottom: 0.12em solid $nggong-gold;
+    display: inline-block;
+    margin-bottom: 0.7em;
+    padding-bottom: 0.15em;
+  }
+
+  a {
+    color: $nggong-blue;
+  }
+
+  .slides {
+    background: #ffffff;
+  }
+
+  /* Keep ordinary slides in the expected heading-then-content flow. */
+  .slides section.slide {
+    display: block !important;
+    text-align: left;
+  }
+
+  .slides section.slide h2 {
+    display: block;
+    width: max-content;
+  }
+
+  .slide-number {
+    color: #ffffff;
+    font-family: $body-font;
+    font-size: 0.48em;
+    right: 1.5em;
+    bottom: 0.7em;
+  }
+
+  /* The official template uses a dark green footer band on every slide. */
+  .nggong-footer {
+    align-items: center;
+    background: $nggong-teal;
+    bottom: 0;
+    box-sizing: border-box;
+    color: #ffffff;
+    display: flex;
+    font-family: $body-font;
+    font-size: 0.42em;
+    height: 4.1em;
+    justify-content: center;
+    left: 0;
+    line-height: 1.15;
+    padding: 0.35em 12em 0.35em 13em;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    z-index: 20;
+  }
+
+  .nggong-footer__logo {
+    align-items: center;
+    background: #ffffff;
+    display: flex;
+    height: 3.25em;
+    justify-content: center;
+    position: absolute;
+    width: 8.8em;
+  }
+
+  .nggong-footer__logo img {
+    height: auto;
+    max-height: 3em;
+    max-width: 8.4em;
+    width: auto;
+  }
+
+  .nggong-footer__logo--left {
+    left: 4.5em;
+  }
+
+  .nggong-footer__logo--right {
+    right: 1.1em;
+  }
+
+  .nggong-footer__title,
+  .nggong-footer__date {
+    display: inline-block;
+  }
+
+  .nggong-footer__date::before {
+    content: "  |  ";
+    color: $nggong-gold;
+    white-space: pre;
+  }
+
+  /* Keep content slides comfortable for ordinary markdown and lists. */
+  ul,
+  ol {
+    margin-top: 0.4em;
+  }
+
+  li + li {
+    margin-top: 0.18em;
+  }
+
+  code {
+    color: $nggong-teal-dark;
+  }
+
+  blockquote {
+    border-left: 0.18em solid $nggong-gold;
+    box-shadow: none;
+    padding-left: 0.8em;
+  }
+
+  /* Brand treatment for the generated title slide. */
+  .slides section#title-slide {
+    align-items: center;
+    background: linear-gradient(135deg, $nggong-teal 0%, $nggong-teal-dark 100%);
+    box-shadow: 0 0 0 100vmax $nggong-teal-dark;
+    box-sizing: border-box;
+    clip-path: inset(0 -100vmax);
+    color: #ffffff;
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    padding: 1em 1.3em 2.5em;
+    text-align: center;
+
+    h1,
+    h2,
+    h3,
+    .subtitle,
+    .author,
+    .date {
+      color: #ffffff;
+    }
+
+    h1 {
+      font-size: 1.75em;
+      line-height: 1.12;
+      max-width: 90%;
+      margin: 0;
+    }
+
+    .subtitle {
+      color: lighten($nggong-cyan, 20%);
+      font-size: 0.8em;
+      margin: 0.45em 0 0;
+    }
+
+    .quarto-title-authors {
+      border-top: 0.08em solid $nggong-gold;
+      justify-content: center;
+      margin: 1.2em auto 0;
+      padding-top: 0.8em;
+      width: 68%;
+    }
+
+    .quarto-title-author-name,
+    .date {
+      font-size: 0.62em;
+      text-align: center;
+    }
+
+    .date {
+      margin: 0.3em 0 0;
+    }
+  }
+
+  /* Opt-in section-slide treatment for future slides marked {.section}. */
+  .slides section.section {
+    background: $nggong-teal;
+    color: #ffffff;
+
+    h1,
+    h2,
+    h3 {
+      color: #ffffff;
+    }
+  }
+
+  /* Opt-in dark slide treatment for individual slides. */
+  .slides section.slide.dark {
+    background: $nggong-teal-dark;
+    color: #ffffff;
+
+    blockquote {
+      color: #f4f7f6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: #ffffff;
+    }
+
+    h2 {
+      border-bottom-color: $nggong-gold;
+    }
+
+    a {
+      color: lighten($nggong-cyan, 20%);
+    }
+
+    code {
+      color: lighten($nggong-gold, 15%);
+    }
+
+    pre,
+    pre code,
+    div.sourceCode {
+      background: $nggong-teal;
+      border-color: $nggong-muted;
+      color: #ffffff;
+    }
+
+    code.sourceCode > span {
+      color: #f4f7f6;
+    }
+
+    code span.fu,
+    code span.co,
+    code span.cv {
+      color: lighten($nggong-gold, 15%);
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Each deck selects its format so Quarto renders one HTML output per deck.
+width: 1600
+height: 900
+transition: fade
+include-after-body: nggong-footer.html
