@@ -267,9 +267,11 @@ This term describes a logical responsibility and does not require a single proce
 
 #### Station Autonomy {#station-autonomy}
 
-The ability of the [SCS](#scs) to coordinate local activities when central services or communications are
-unavailable. Local conditions, [operational policy](#operational-policy), available resources, and [SIS](#sis)
-permits determine whether observations continue, are limited, or stop.
+The ability of the [SCS](#scs) to manage routine station operations without continuous direction from the
+[OCS](#ocs). Autonomous operation is the norm, regardless of communications availability. The OCS may
+redirect station activities as needed, but such intervention is exceptional. Local conditions,
+[operational policy](#operational-policy), available resources, and [SIS](#sis) permits determine whether
+observations continue, are limited, or stop.
 
 #### Station Control System (SCS) {#scs}
 
@@ -279,8 +281,9 @@ observatory software.
 
 #### Station Zero {#station-zero}
 
-The Boulder test station used for physical integration and observing trials. It is a deployment target for the
-[IVS](#ivs) and is separate from the dedicated IVS testbeds.
+The Boulder engineering test station used for physical integration and observing trials. It is a deployment target for the
+[IVS](#ivs) and is separate from the dedicated IVS testbeds. It is not part of the six-station operational network that
+delivers science data to the community.
 
 #### Status {#status}
 
