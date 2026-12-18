@@ -263,13 +263,17 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#letter-a" id="toc-letter-a" class="nav-link" data-scroll-target="#letter-a">A</a></li>
   <li><a href="#letter-c" id="toc-letter-c" class="nav-link" data-scroll-target="#letter-c">C</a></li>
   <li><a href="#letter-d" id="toc-letter-d" class="nav-link" data-scroll-target="#letter-d">D</a></li>
+  <li><a href="#letter-e" id="toc-letter-e" class="nav-link" data-scroll-target="#letter-e">E</a></li>
   <li><a href="#letter-h" id="toc-letter-h" class="nav-link" data-scroll-target="#letter-h">H</a></li>
   <li><a href="#letter-i" id="toc-letter-i" class="nav-link" data-scroll-target="#letter-i">I</a></li>
   <li><a href="#letter-l" id="toc-letter-l" class="nav-link" data-scroll-target="#letter-l">L</a></li>
   <li><a href="#letter-m" id="toc-letter-m" class="nav-link" data-scroll-target="#letter-m">M</a></li>
+  <li><a href="#letter-n" id="toc-letter-n" class="nav-link" data-scroll-target="#letter-n">N</a></li>
   <li><a href="#letter-o" id="toc-letter-o" class="nav-link" data-scroll-target="#letter-o">O</a></li>
+  <li><a href="#letter-p" id="toc-letter-p" class="nav-link" data-scroll-target="#letter-p">P</a></li>
   <li><a href="#letter-s" id="toc-letter-s" class="nav-link" data-scroll-target="#letter-s">S</a></li>
   <li><a href="#letter-t" id="toc-letter-t" class="nav-link" data-scroll-target="#letter-t">T</a></li>
+  <li><a href="#letter-w" id="toc-letter-w" class="nav-link" data-scroll-target="#letter-w">W</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/nggong/docs/edit/main/docs/glossary.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/main/docs/glossary.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
@@ -314,34 +318,93 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="letter-c" class="level3">
 <h3 class="anchored" data-anchor-id="letter-c">C</h3>
+<section id="cis-control" class="level4">
+<h4 class="anchored" data-anchor-id="cis-control">CIS Control</h4>
+<p>A group of related cybersecurity practices defined by the Center for Internet Security (CIS) to address a common security objective. Each Control comprises individual <a href="#cis-safeguard">CIS Safeguards</a>.</p>
+</section>
+<section id="cis-safeguard" class="level4">
+<h4 class="anchored" data-anchor-id="cis-safeguard">CIS Safeguard</h4>
+<p>An individual action or measure defined within a <a href="#cis-control">CIS Control</a>. The <a href="#cap">CAP</a> records whether ngGONG has selected the Safeguard and tracks implementation separately.</p>
+</section>
 <section id="condition" class="level4">
 <h4 class="anchored" data-anchor-id="condition">Condition</h4>
 <p>An observed or inferred circumstance relevant to operation, such as a wind limit being exceeded, a timing reference being lost, or an interlock being active. A condition can trigger a state transition or affect a health assessment.</p>
+</section>
+<section id="ci-cd" class="level4">
+<h4 class="anchored" data-anchor-id="ci-cd">Continuous Integration, Continuous Deployment (CI/CD)</h4>
+<p>The practices and automation used to integrate software changes, build and test release candidates, and deploy authorized releases. The <a href="#ivs">IVS</a> provides the shared pipeline.</p>
+</section>
+<section id="cyberinfrastructure" class="level4">
+<h4 class="anchored" data-anchor-id="cyberinfrastructure">Cyberinfrastructure (CI)</h4>
+<p>The combination of computing, networks, software, data systems, cybersecurity, people, and policies that enables the observatory’s scientific mission. It spans multiple ngGONG systems, including <a href="#iti">ITI</a>, the <a href="#scs">SCS</a>, the <a href="#ocs">OCS</a>, and the <a href="#dms">DMS</a>.</p>
+</section>
+<section id="cybersecurity" class="level4">
+<h4 class="anchored" data-anchor-id="cybersecurity">Cybersecurity</h4>
+<p>The practices and measures used to protect the confidentiality, integrity, and availability of observatory systems, networks, and data. These include preventing, detecting, responding to, and recovering from cybersecurity incidents.</p>
+</section>
+<section id="cap" class="level4">
+<h4 class="anchored" data-anchor-id="cap">Cybersecurity Control Allocation Plan (CAP)</h4>
+<p>The project document that records which <a href="#cis-safeguard">CIS Safeguards</a> ngGONG has selected, who implements them, and who maintains verification evidence. It tracks implementation status, relevant documents, and open decisions.</p>
+</section>
+<section id="cip" class="level4">
+<h4 class="anchored" data-anchor-id="cip">Cybersecurity Implementation Plan (CIP)</h4>
+<p>The plan describing how ngGONG applies NSO cybersecurity policies and services, assigns responsibilities, manages risks and exceptions, and verifies cybersecurity measures. The <a href="#cap">CAP</a> records the detailed allocations.</p>
 </section>
 </section>
 <section id="letter-d" class="level3">
 <h3 class="anchored" data-anchor-id="letter-d">D</h3>
 <section id="dms" class="level4">
 <h4 class="anchored" data-anchor-id="dms">Data Management System (DMS)</h4>
-<p>The software system responsible for managing ngGONG science data, including ingest, processing, metadata management, storage, preservation, and access. Its boundaries with data acquisition, observatory operations, and external data consumers are defined by the applicable requirements and interfaces.</p>
+<p>The software system responsible for managing ngGONG science data, including ingest, processing, metadata management, storage, preservation, and access.</p>
 </section>
 <section id="drd" class="level4">
 <h4 class="anchored" data-anchor-id="drd">Design Requirements Document (DRD)</h4>
-<p>A document specifying requirements allocated to a system or subsystem, including software and controls. It defines what that system or subsystem is required to accomplish and the constraints it must satisfy.</p>
+<p>A document specifying the functions, performance, interfaces, and constraints allocated to a system or subsystem.</p>
+</section>
+</section>
+<section id="letter-e" class="level3">
+<h3 class="anchored" data-anchor-id="letter-e">E</h3>
+<section id="epdu" class="level4">
+<h4 class="anchored" data-anchor-id="epdu">Electronic Power Distribution Unit (ePDU)</h4>
+<p>A rack-mounted device that distributes electrical power, supports remote switching and power cycling of individual outlets, and reports voltage, current, power consumption, and cumulative energy use.</p>
+</section>
+<section id="engineering-data" class="level4">
+<h4 class="anchored" data-anchor-id="engineering-data">Engineering Data</h4>
+<p>Operational and diagnostic information used to assess performance, investigate faults, and support maintenance. Examples include equipment telemetry, fault histories, configuration changes, and timing measurements.</p>
+</section>
+<section id="engineering-data-store" class="level4">
+<h4 class="anchored" data-anchor-id="engineering-data-store">Engineering Data Store</h4>
+<p>The shared repository for <a href="#engineering-data">engineering data</a> collected from software systems and equipment across the observatory. It supports operational monitoring, troubleshooting, and performance analysis.</p>
 </section>
 </section>
 <section id="letter-h" class="level3">
 <h3 class="anchored" data-anchor-id="letter-h">H</h3>
+<section id="hardware-integration-testbed" class="level4">
+<h4 class="anchored" data-anchor-id="hardware-integration-testbed">Hardware Integration Testbed</h4>
+<p>An <a href="#ivs">IVS</a> environment that combines software with representative physical devices and interfaces to verify hardware interactions, timing, and responses to faults.</p>
+</section>
 <section id="health" class="level4">
 <h4 class="anchored" data-anchor-id="health">Health</h4>
 <p>An assessment of an entity’s current ability to perform its allocated functions, including any degradation or loss of capability.</p>
+</section>
+<section id="hls" class="level4">
+<h4 class="anchored" data-anchor-id="hls">High Level Software and Controls (HLS)</h4>
+<p>The group of ngGONG systems under <a href="#pbs">PBS</a> element 9 that provides observatory supervision, station control, safety interlocks, integration and validation, and shared infrastructure.</p>
 </section>
 </section>
 <section id="letter-i" class="level3">
 <h3 class="anchored" data-anchor-id="letter-i">I</h3>
 <section id="identity" class="level4">
 <h4 class="anchored" data-anchor-id="identity">Identity</h4>
-<p>The information that distinguishes a particular entity, instance, or version from others. Examples include a station identifier, an instrument serial number, a software build identifier, and a configuration revision.</p>
+<p>The information that distinguishes a person, service, device, software instance, or version from others. Examples include a station identifier, an instrument serial number, a service account name, and a software build identifier.</p>
+</section>
+<section id="iti" class="level4">
+<h4 class="anchored" data-anchor-id="iti">Information Technology Infrastructure (ITI)</h4>
+<p>The ngGONG system that provides computing, storage, networking, timing, physical infrastructure, and shared services for station operations, central operations, and allocated <a href="#dms">DMS</a> needs. It includes the tools and services used to manage, secure, and recover these resources. ITI is <a href="#pbs">PBS</a> element 9.5.</p>
+</section>
+<section id="ivs" class="level4">
+<h4 class="anchored" data-anchor-id="ivs">Integration and Validation System (IVS)</h4>
+<p>The ngGONG system that provides the <a href="#ci-cd">CI/CD</a> pipeline, dedicated test hardware, software and hardware integration testbeds, and tools for managing tests and verification evidence. IVS is <a href="#pbs">PBS</a> element 9.4.</p>
 </section>
 <section id="icd" class="level4">
 <h4 class="anchored" data-anchor-id="icd">Interface Control Document (ICD)</h4>
@@ -362,27 +425,34 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <p>A subsystem coordinated or supervised by another system or component. It remains authoritative for the actual state, execution status, health, faults, readiness, capabilities, and other information allocated to its scope.</p>
 </section>
 </section>
+<section id="letter-n" class="level3">
+<h3 class="anchored" data-anchor-id="letter-n">N</h3>
+<section id="network-zone" class="level4">
+<h4 class="anchored" data-anchor-id="network-zone">Network Zone</h4>
+<p>A group of devices or services subject to common network access and traffic rules. Communication between zones follows approved interfaces and traffic policies.</p>
+</section>
+<section id="nso-it" class="level4">
+<h4 class="anchored" data-anchor-id="nso-it">NSO IT</h4>
+<p>The National Solar Observatory’s information technology organization. It provides enterprise services and cybersecurity support to ngGONG and shares responsibility for designated <a href="#iti">ITI</a> services.</p>
+</section>
+</section>
 <section id="letter-o" class="level3">
 <h3 class="anchored" data-anchor-id="letter-o">O</h3>
 <section id="observatory" class="level4">
 <h4 class="anchored" data-anchor-id="observatory">Observatory</h4>
 <p>The integrated ngGONG system that acquires, processes, preserves, and distributes solar observations. It includes the observing stations and their instruments, the central control and data systems, and the communications and supporting infrastructure needed to perform those functions.</p>
 </section>
+<section id="oad" class="level4">
+<h4 class="anchored" data-anchor-id="oad">Observatory Architecture Document (OAD)</h4>
+<p>A document describing system responsibilities, functional allocations, boundaries, and interfaces within the observatory. It provides the architectural context for requirements and design decisions across the participating systems.</p>
+</section>
 <section id="ocs" class="level4">
 <h4 class="anchored" data-anchor-id="ocs">Observatory Control System (OCS)</h4>
-<p>The software system responsible for coordinating and supervising operation of the ngGONG observing network. It provides observatory-level operational intent and visibility of station status. Station control systems retain responsibility for station-local coordination and execution within their allocated scope.</p>
+<p>The software system responsible for coordinating and supervising the ngGONG observing network. It communicates observatory-level operational intent, provides visibility into station status, and manages the <a href="#engineering-data-store">Engineering Data Store</a>. Each <a href="#scs">SCS</a> retains responsibility for station-local coordination and execution.</p>
 </section>
 <section id="operational-activity" class="level4">
 <h4 class="anchored" data-anchor-id="operational-activity">Operational Activity</h4>
 <p>The high-level <a href="#activity">activity</a> reported for a system, subsystem, or component.</p>
-</section>
-<section id="oad" class="level4">
-<h4 class="anchored" data-anchor-id="oad">Operational Architecture Document (OAD)</h4>
-<p>A document describing system responsibilities, functional allocations, boundaries, and interfaces within the observatory. It provides the architectural context for requirements and design decisions across the participating systems.</p>
-</section>
-<section id="ocd" class="level4">
-<h4 class="anchored" data-anchor-id="ocd">Operational Concepts Document (OCD)</h4>
-<p>A document describing how the observatory is intended to operate, including operational scenarios and nominal and off-nominal behavior. It provides operational context for requirements, architecture, and detailed policies and workflows.</p>
 </section>
 <section id="operational-health" class="level4">
 <h4 class="anchored" data-anchor-id="operational-health">Operational Health</h4>
@@ -400,16 +470,43 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h4 class="anchored" data-anchor-id="operationally-significant">Operationally Significant</h4>
 <p>Describes information, behavior, or a condition whose loss, delay, corruption, incompatibility, or incorrect interpretation could materially affect observation execution, readiness, safety-related decisions, fault diagnosis or recovery, data quality, operator awareness, or the ability to trace commands and their outcomes.</p>
 </section>
+<section id="ocd" class="level4">
+<h4 class="anchored" data-anchor-id="ocd">Operations Concept Document (OCD)</h4>
+<p>A document describing how the observatory is intended to operate, including operational scenarios and nominal and off-nominal behavior. It provides operational context for requirements, architecture, and detailed policies and workflows.</p>
+</section>
+<section id="out-of-band-management" class="level4">
+<h4 class="anchored" data-anchor-id="out-of-band-management">Out-of-Band Management</h4>
+<p>A management path that allows authorized personnel to diagnose or recover equipment when its normal operational interface is unavailable. Examples include independent console access and remote power control.</p>
+</section>
+</section>
+<section id="letter-p" class="level3">
+<h3 class="anchored" data-anchor-id="letter-p">P</h3>
+<section id="ptp" class="level4">
+<h4 class="anchored" data-anchor-id="ptp">Precision Time Protocol (PTP)</h4>
+<p>The protocol used to synchronize clocks across a station network. <a href="#iti">ITI</a> distributes GPS-referenced time, and the <a href="#scs">SCS</a> monitors timing quality so consumers can assess the validity of timestamps.</p>
+</section>
+<section id="pbs" class="level4">
+<h4 class="anchored" data-anchor-id="pbs">Product Breakdown Structure (PBS)</h4>
+<p>A hierarchical decomposition of the products that make up the observatory. The accompanying PBS dictionary describes each product’s purpose, scope, and interfaces.</p>
+</section>
 </section>
 <section id="letter-s" class="level3">
 <h3 class="anchored" data-anchor-id="letter-s">S</h3>
 <section id="sis" class="level4">
 <h4 class="anchored" data-anchor-id="sis">Safety Interlock System (SIS)</h4>
-<p>The independent safety-rated control system responsible for safety permits, interlocks, inhibits, trips, and protective actions within its allocated scope. Other systems may consume SIS information and respond operationally to it; the SIS retains independent authority for its safety enforcement.</p>
+<p>The safety-rated control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions within its allocated scope. The SIS may use facility-supplied backup power and approved shared network infrastructure. The SIS retains authority for protective actions when those services are degraded or unavailable.</p>
 </section>
 <section id="srd" class="level4">
 <h4 class="anchored" data-anchor-id="srd">Science Requirements Document (SRD)</h4>
 <p>A document specifying the science drivers, performance requirements, and science-data-product requirements for ngGONG. It provides the science basis for requirements allocated to the observatory’s systems.</p>
+</section>
+<section id="site" class="level4">
+<h4 class="anchored" data-anchor-id="site">Site</h4>
+<p>The geographic location and host environment where a <a href="#station">station</a> is installed. A site includes local conditions and available services such as power and communications.</p>
+</section>
+<section id="software-integration-testbed" class="level4">
+<h4 class="anchored" data-anchor-id="software-integration-testbed">Software Integration Testbed</h4>
+<p>An <a href="#ivs">IVS</a> environment that runs integrated software against simulated devices and interfaces. It supports repeatable end-to-end tests on representative computing and network infrastructure.</p>
 </section>
 <section id="state" class="level4">
 <h4 class="anchored" data-anchor-id="state">State</h4>
@@ -423,9 +520,17 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h4 class="anchored" data-anchor-id="station-agent">Station Agent</h4>
 <p>The logical role within the <a href="#scs">SCS</a> responsible for station-level orchestration. It maps accepted station-level requests to controlled workflows or state transitions, coordinates participating components, reconciles observed station behavior with requested outcomes, and determines station-level command results. This term describes a logical responsibility and does not require a single process or deployment unit.</p>
 </section>
+<section id="station-autonomy" class="level4">
+<h4 class="anchored" data-anchor-id="station-autonomy">Station Autonomy</h4>
+<p>The ability of the <a href="#scs">SCS</a> to coordinate local activities when central services or communications are unavailable. Local conditions, <a href="#operational-policy">operational policy</a>, available resources, and <a href="#sis">SIS</a> permits determine whether observations continue, are limited, or stop.</p>
+</section>
 <section id="scs" class="level4">
 <h4 class="anchored" data-anchor-id="scs">Station Control System (SCS)</h4>
 <p>The software system responsible for coordinated and autonomous operation of an individual ngGONG observing station. It carries out station-level coordination within its allocated authority and interface boundaries as part of the observatory software.</p>
+</section>
+<section id="station-zero" class="level4">
+<h4 class="anchored" data-anchor-id="station-zero">Station Zero</h4>
+<p>The Boulder test station used for physical integration and observing trials. It is a deployment target for the <a href="#ivs">IVS</a> and is separate from the dedicated IVS testbeds.</p>
 </section>
 <section id="status" class="level4">
 <h4 class="anchored" data-anchor-id="status">Status</h4>
@@ -438,6 +543,13 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <section id="target" class="level4">
 <h4 class="anchored" data-anchor-id="target">Target / Setpoint</h4>
 <p>A <strong>target</strong> is the desired value or position a system is directed to attain or maintain. A <strong>requested target</strong> is the value submitted to the receiving system. An <strong>accepted target</strong> is the value that system has agreed to use. A <strong>setpoint</strong> is the reference value a controller uses to regulate a controlled quantity.</p>
+</section>
+</section>
+<section id="letter-w" class="level3">
+<h3 class="anchored" data-anchor-id="letter-w">W</h3>
+<section id="wan-failover" class="level4">
+<h4 class="anchored" data-anchor-id="wan-failover">WAN Failover</h4>
+<p>The automatic transfer of monitoring, authorized operational control, and engineering access from the primary fiber wide area network (WAN) connection to the secondary wireless connection when the primary link fails. Bulk science transfers wait for the primary link to return.</p>
 
 
 </section>
@@ -962,7 +1074,7 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 gd2e2a25</p>
+<p>Draft post-v0.0.3 g4d1eeaf</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
