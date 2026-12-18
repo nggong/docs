@@ -5,10 +5,12 @@ auditable
 Buf
 CoDR
 coadding
+[Cc]yberinfrastructure
 Cybersecurity
 cybersecurity
 DRDs
 Docker's
+[Ff]ailover
 GONG
 github
 ICDs
