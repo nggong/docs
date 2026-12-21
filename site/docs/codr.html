@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>overview – ngGONG Software Documentation</title>
+<title>codr – ngGONG Software Documentation</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,15 +79,12 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="f4d56f043a6b3337221021ed8093c7fe" class="alert alert-warning hidden"><div class="quarto-announcement-content">
-<p>PR #33 preview — commit cda807f17d32. Proposed changes for review.</p>
-</div></div>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../docs/codr.html">CoDR</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -127,7 +124,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../docs/codr.html" class="sidebar-item-text sidebar-link">
+  <a href="../docs/codr.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">CoDR</span></a>
   </div>
 </li>
@@ -279,14 +276,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
-  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope">Scope</a></li>
-  <li><a href="#audience" id="toc-audience" class="nav-link" data-scroll-target="#audience">Audience</a></li>
-  </ul></li>
+  <li><a href="#conceptual-design-review-codr" id="toc-conceptual-design-review-codr" class="nav-link active" data-scroll-target="#conceptual-design-review-codr">Conceptual Design Review (CoDR)</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/nggong/docs/edit/feature/reorg/docs/overview.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/feature/reorg/docs/overview.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/nggong/docs/edit/main/docs/codr.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/main/docs/codr.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
@@ -294,27 +286,19 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="overview" class="level1">
-<h1>Overview</h1>
-<p>TODO This section should provide orientation for ngGONG High Level Software, Controls and Data Management System.</p>
-<section id="purpose" class="level2">
-<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p>ngGONG Software documentation describes development practices.</p>
-</section>
-<section id="scope" class="level2">
-<h2 class="anchored" data-anchor-id="scope">Scope</h2>
-<p>Initial documentation covers:</p>
+<!--
+Purpose: List the software documents selected for the ngGONG Conceptual Design Review.
+Audience: This page is for reviewers and the project staff who prepare the review materials.
+Style: Informational. Use short descriptions and link to the source documents.
+-->
+<section id="conceptual-design-review-codr" class="level1">
+<h1>Conceptual Design Review (CoDR)</h1>
 <ul>
-<li>System context and major software responsibilities.</li>
-<li>Software development planning and repository practices.</li>
+<li><a href="../docs/design/software-conceptual-design.html">Software Conceptual Design</a> describes the proposed software architecture and requirements allocation.</li>
+<li><a href="../docs/software-development-plan.html">Software Development Plan</a> describes the approach to software development, verification, and maintenance.</li>
 </ul>
-</section>
-<section id="audience" class="level2">
-<h2 class="anchored" data-anchor-id="audience">Audience</h2>
-<p>Primary audiences include NSO software developers, project engineers, reviewers, operators, and future maintainers.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -501,7 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/nggong\.github\.io\/docs\/pr\/33\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -835,11 +819,11 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 gcda807f</p>
+<p>Draft post-v0.0.3 g04c4b08</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
-<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/nggong/docs/edit/feature/reorg/docs/overview.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/feature/reorg/docs/overview.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/nggong/docs/edit/main/docs/codr.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/nggong/docs/blob/main/docs/codr.md" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
