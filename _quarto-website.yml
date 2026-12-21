@@ -24,29 +24,35 @@ website:
     contents:
       - index.md
       - docs/glossary.md
-      - section: Software Development Plan
-        href: docs/software-development-plan.qmd
+      - text: CoDR
+        href: docs/codr.md
+      - section: Policy and Workflow
         contents:
-          - section: Release and Deployment
+          - docs/software-development-plan.qmd
+          - docs/hls/scs/release-and-deployment-management.md
+          - section: Cybersecurity
             contents:
-              - docs/hls/scs/release-and-deployment-management.md
-      - section: Design Documents
+              - text: Cybersecurity in Software Development
+                href: docs/software-development-plan.qmd#cybersecurity-in-software-development
+      - section: Design
+        href: docs/design/index.md
         contents:
           - docs/design/software-conceptual-design.qmd
+      - section: Tech Notes
+        href: docs/tech-notes/index.md
+        contents:
+          - docs/tech-notes/agile-for-nggong-software.md
       - section: docs/developer-guides/index.md
         contents:
-          - docs/developer-guides/contributors-guide.md
           - docs/developer-guides/authors-guide.md
+          - docs/developer-guides/contributors-guide.md
           - section: How-Tos
             contents:
               - docs/developer-guides/acli.md
               - docs/developer-guides/docker-preview.md
               - docs/developer-guides/git-commit-signing.md
               - docs/developer-guides/github-notifications-in-slack.md
-          - section: Cross-Repository Workflow
-            contents:
               - docs/developer/developer-workflow-cross-repository-library-changes.md
-              - docs/developer/github-cross-repository-library-workflows.md
   page-footer:
     center: |
       {{< meta doc-status >}} {{< meta doc-version >}}
