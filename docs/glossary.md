@@ -22,11 +22,28 @@ requirements and interfaces.
 
 ### A {#letter-a}
 
+#### Acknowledgement {#acknowledgement}
+
+Confirmation that a message, alarm, or request has been received or recognized.
+It does not indicate completion of an action or authorize [reset](#reset) or restart.
+
 #### Activity {#activity}
 
 The task or operation an entity is currently performing, such as acquiring an exposure, slewing to a target, or transferring a data product.
 
+### B {#letter-b}
+
+#### Bypass {#bypass}
+
+An authorized suspension or substitution of a defined protective input, output, or logic path, subject to specified
+restrictions and compensating measures.
+
 ### C {#letter-c}
+
+#### Cause and Effect (C&E) {#cause-and-effect}
+
+The controlled definition linking initiating conditions to protective actions, response times, confirmation criteria,
+and recovery conditions.
 
 #### CIS Control {#cis-control}
 
@@ -41,6 +58,11 @@ has selected the Safeguard and tracks implementation separately.
 #### Condition {#condition}
 
 An observed or inferred circumstance relevant to operation, such as a wind limit being exceeded, a timing reference being lost, or an interlock being active. A condition can trigger a state transition or affect a health assessment.
+
+#### Configuration Baseline {#configuration-baseline}
+
+An approved, identified set of software, firmware, parameters, and supporting artifacts used as the reference for
+deployment and change control.
 
 #### Continuous Integration, Continuous Deployment (CI/CD) {#ci-cd}
 
@@ -135,6 +157,11 @@ integration testbeds, and tools for managing tests and verification evidence. IV
 A document defining the contract between interacting systems or components.
 It specifies the responsibilities and technical details needed for the participating systems or components to work together.
 
+#### Interlock {#interlock}
+
+Logic or a mechanism that prevents or interrupts an action when specified conditions are not satisfied.
+Its responsibilities and authority are established by the applicable requirements.
+
 ### L {#letter-l}
 
 #### Lifecycle Status {#lifecycle-status}
@@ -179,6 +206,11 @@ observatory-level operational intent, provides visibility into station status, a
 Store](#engineering-data-store).
 Each [SCS](#scs) retains responsibility for station-local coordination and execution.
 
+#### Operating Mode {#operating-mode}
+
+The selected or authorized context governing an entity's permitted behavior, such as normal operation, test, or maintenance.
+Mode is distinct from [state](#state), [activity](#activity), and [health](#health).
+
 #### Operational Activity {#operational-activity}
 
 The high-level [activity](#activity) reported for a system, subsystem, or component.
@@ -216,6 +248,11 @@ interface is unavailable. Examples include independent console access and remote
 
 ### P {#letter-p}
 
+#### Permissive / Permit {#permit}
+
+A defined condition or authorization required for an action to start or continue.
+It allows the action but does not command it.
+
 #### Precision Time Protocol (PTP) {#ptp}
 
 The protocol used to synchronize clocks across a station network. [ITI](#iti) distributes GPS-referenced time, and
@@ -226,7 +263,24 @@ the [SCS](#scs) monitors timing quality so consumers can assess the validity of 
 A hierarchical decomposition of the products that make up the observatory. The accompanying PBS dictionary describes
 each product’s purpose, scope, and interfaces.
 
+### R {#letter-r}
+
+#### Reset {#reset}
+
+An authorized action that clears a retained protective condition after defined prerequisites are satisfied.
+Reset does not itself initiate operational restart.
+
 ### S {#letter-s}
+
+#### Safe State {#safe-state}
+
+A defined condition that controls a specified hazard.
+It does not imply that the entire station is safe for operation or maintenance.
+
+#### Safety Instrumented Function (SIF) {#sif}
+
+A protective function with defined initiating conditions, protective actions, [safe state](#safe-state), response time,
+and integrity requirements.
 
 #### Safety Interlock System (SIS) {#sis}
 
