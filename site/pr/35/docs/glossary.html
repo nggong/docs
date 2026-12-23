@@ -79,8 +79,8 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="0f2c13f6436d2846b496dbc898c9f645" class="alert alert-warning hidden"><div class="quarto-announcement-content">
-<p>PR #35 preview — commit 1cd7305ff5c5. Proposed changes for review.</p>
+    <div id="quarto-announcement" data-announcement-id="35aa9432c68d5efc0ac8da957e3e651d" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p>PR #35 preview — commit c49c468b811f. Proposed changes for review.</p>
 </div></div>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
@@ -331,7 +331,7 @@ Audience: This glossary is intended for project developers, reviewers, and docum
 Style: Concise, informative controls, safety, and software terminology. Note other discipline usage where it can cause confusion.
 -->
 <p><em>Status: Draft.</em></p>
-<p>Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management, and safety. Controls, safety, and software meanings are preferred here; short usage notes identify meanings in other fields. Definitions are proposed for team review. The HLS and SIS expansions and the classification of INHIBITED as Operational Health are agreed project terms. System definitions describe functional responsibilities; detailed allocations are established by the applicable requirements and interfaces.</p>
+<p>Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management, and safety. Controls, safety, and software meanings are preferred here; short usage notes identify meanings in other fields. Definitions are proposed for team review. The HLS and SIS expansions and the classification of INHIBITED as Operational Health are agreed project terms. System names and responsibilities follow the HLS &amp; Controls PBS with Dictionary, v1.2 (Reviewed, December 21, 2026). Definitions summarize that scope; detailed requirements and interfaces govern implementation.</p>
 <section id="terms" class="level2">
 <h2 class="anchored" data-anchor-id="terms">Terms</h2>
 <section id="letter-a" class="level3">
@@ -349,7 +349,7 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <h3 class="anchored" data-anchor-id="letter-b">B</h3>
 <section id="bypass" class="level4">
 <h4 class="anchored" data-anchor-id="bypass">Bypass</h4>
-<p>An authorized, temporary suppression or substitution of a specified protective input, output, or logic path, with defined restrictions and compensating measures. Maintenance does not itself authorize a bypass.</p>
+<p>An authorized, temporary suppression or substitution of a specified protective input, output, or logic path, with defined restrictions and compensating measures. SIS bypass facilities are controlled, visible, and logged; HLS cannot bypass SIS enforcement (PBS 9.3 and 9.3.11). Maintenance does not itself authorize a bypass.</p>
 </section>
 </section>
 <section id="letter-c" class="level3">
@@ -366,6 +366,10 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <h4 class="anchored" data-anchor-id="cis-safeguard">CIS Safeguard</h4>
 <p>An individual action or measure defined within a <a href="#cis-control">CIS Control</a>. The <a href="#cap">CAP</a> records whether ngGONG has selected the Safeguard and tracks implementation separately.</p>
 </section>
+<section id="common-services" class="level4">
+<h4 class="anchored" data-anchor-id="common-services">Common Services</h4>
+<p>Shared station-local support for identity, configuration, timing quality, observability, command records, and runtime management (PBS 9.2.1). Collecting or presenting information does not transfer command, orchestration, or safety authority to these services.</p>
+</section>
 <section id="condition" class="level4">
 <h4 class="anchored" data-anchor-id="condition">Condition</h4>
 <p>An observed or inferred circumstance relevant to operation, such as a wind limit being exceeded, a timing reference being lost, or an interlock being active. A condition can trigger a state transition or affect a health assessment.</p>
@@ -377,6 +381,10 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <section id="ci-cd" class="level4">
 <h4 class="anchored" data-anchor-id="ci-cd">Continuous Integration, Continuous Deployment (CI/CD)</h4>
 <p>The practices and automation used to integrate software changes, build and test release candidates, and deploy authorized releases. The <a href="#ivs">IVS</a> provides the shared pipeline.</p>
+</section>
+<section id="controller" class="level4">
+<h4 class="anchored" data-anchor-id="controller">Controller</h4>
+<p>A software component that translates authorized, bounded requests into hardware-specific actions and reports local execution, actual state, health, and faults (PBS 9.2.5). <em>Safety usage:</em> a safety controller executes protective logic within the SIS; qualify the controller’s role.</p>
 </section>
 <section id="cyberinfrastructure" class="level4">
 <h4 class="anchored" data-anchor-id="cyberinfrastructure">Cyberinfrastructure (CI)</h4>
@@ -404,6 +412,10 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <section id="drd" class="level4">
 <h4 class="anchored" data-anchor-id="drd">Design Requirements Document (DRD)</h4>
 <p>A document specifying the functions, performance, interfaces, and constraints allocated to a system or subsystem.</p>
+</section>
+<section id="device-execution-plane" class="level4">
+<h4 class="anchored" data-anchor-id="device-execution-plane">Device Execution Plane</h4>
+<p>The SCS plane containing hardware-facing controllers and common device interfaces (PBS 9.2.5). Controllers own device-local execution and actual hardware state; the Station Agent coordinates station workflows.</p>
 </section>
 </section>
 <section id="letter-e" class="level3">
@@ -440,7 +452,7 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 </section>
 <section id="hls" class="level4">
 <h4 class="anchored" data-anchor-id="hls">High Level Software (HLS)</h4>
-<p>Use <strong>HLS</strong> for the software scope and <strong>HLS and Controls (HLS&amp;C)</strong> for the combined <a href="#pbs">PBS</a> element 9 scope. The architecture and interfaces define the responsibilities of HLS and its relationships with other systems.</p>
+<p>The project software scope, distinct from the combined High Level Software &amp; Controls scope at PBS element 9. Use <strong>HLS</strong> for High Level Software and <strong>HLS and Controls (HLS&amp;C)</strong> for the combined scope. Software interfaces with the SIS; safety enforcement remains within the SIS.</p>
 </section>
 </section>
 <section id="letter-i" class="level3">
@@ -599,7 +611,15 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 </section>
 <section id="sis" class="level4">
 <h4 class="anchored" data-anchor-id="sis">Safety Interlock System (SIS)</h4>
-<p>The safety control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions within its allocated scope. The SIS may use facility-supplied backup power and approved shared network infrastructure. The SIS retains authority for protective actions when those services are degraded or unavailable. <em>Other usage:</em> functional-safety references may expand SIS as Safety Instrumented System; ngGONG uses Safety Interlock System.</p>
+<p>The independent hardware safety system that evaluates safety inputs, determines permits and inhibits, and enforces protective actions for people and equipment (PBS 9.3). HLS uses the defined SIS interface for status, command gating, and recovery; it cannot override, bypass, or replace SIS enforcement. Shared network transport is a conditional design option, not the default safety architecture. <em>Other usage:</em> some references use Safety Instrumented System; ngGONG uses <strong>Safety Interlock System</strong>.</p>
+</section>
+<section id="science-data-plane" class="level4">
+<h4 class="anchored" data-anchor-id="science-data-plane">Science Data Plane</h4>
+<p>The SCS plane for science-data acquisition, buffering, validation, local processing, storage, packaging, and transfer (PBS 9.2.6). It reports its own readiness and execution status; it does not own station-level observing decisions. Bulk science-data transport is separated from control and supervisory telemetry paths.</p>
+</section>
+<section id="science-data-system" class="level4">
+<h4 class="anchored" data-anchor-id="science-data-system">Science Data System</h4>
+<p>The station-local system responsible for science-data functions within the Science Data Plane (PBS 9.2.6). Distinguish this station scope from the broader <a href="#dms">Data Management System</a>.</p>
 </section>
 <section id="srd" class="level4">
 <h4 class="anchored" data-anchor-id="srd">Science Requirements Document (SRD)</h4>
@@ -617,13 +637,17 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <h4 class="anchored" data-anchor-id="state">State</h4>
 <p>A discrete condition of an entity within a defined model. The model specifies the allowed states, what each state means, and the rules for moving between them.</p>
 </section>
+<section id="state-coordination-plane" class="level4">
+<h4 class="anchored" data-anchor-id="state-coordination-plane">State Coordination Plane</h4>
+<p>The SCS communication plane distributing state, events, telemetry, bounded requests and responses, and timing-related coordination information (PBS 9.2.4). It transports information; the Station Agent and contributing components retain their allocated authority.</p>
+</section>
 <section id="station" class="level4">
 <h4 class="anchored" data-anchor-id="station">Station</h4>
 <p>The observing facility at one of the ngGONG sites, including its building, instrumentation, and support equipment.</p>
 </section>
 <section id="station-agent" class="level4">
 <h4 class="anchored" data-anchor-id="station-agent">Station Agent</h4>
-<p>The logical role within the <a href="#scs">SCS</a> responsible for station-level orchestration. It maps accepted station-level requests to controlled workflows or state transitions, coordinates participating components, reconciles observed station behavior with requested outcomes, and determines station-level command results. This term describes a logical responsibility and does not require a single process or deployment unit.</p>
+<p>The single logical station-level orchestration authority within the <a href="#scs">SCS</a> (PBS 9.2.2). It validates high-level requests, coordinates workflows, determines station-level command results, and derives station status. Controllers execute hardware actions, the Science Data Plane handles science data, and the SIS enforces safety. The role does not require one software process.</p>
 </section>
 <section id="station-autonomy" class="level4">
 <h4 class="anchored" data-anchor-id="station-autonomy">Station Autonomy</h4>
@@ -631,7 +655,7 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 </section>
 <section id="scs" class="level4">
 <h4 class="anchored" data-anchor-id="scs">Station Control System (SCS)</h4>
-<p>The software system responsible for coordinated and autonomous operation of an individual ngGONG observing station. It carries out station-level coordination within its allocated authority and interface boundaries as part of the observatory software.</p>
+<p>The complete station-level software system for autonomous station operation (PBS 9.2). It includes the Station Agent, Common Services, and four planes: Supervisory Control, State Coordination, Device Execution, and Science Data. Station-local orchestration and execution remain within the SCS; safety enforcement remains with the SIS.</p>
 </section>
 <section id="station-zero" class="level4">
 <h4 class="anchored" data-anchor-id="station-zero">Station Zero</h4>
@@ -641,6 +665,10 @@ Style: Concise, informative controls, safety, and software terminology. Note oth
 <h4 class="anchored" data-anchor-id="status">Status</h4>
 <p>A description of an entity’s current condition based on one or more reported or derived values.</p>
 <p>The Canonical SCS Operational Status consists of <a href="#operational-state">Operational State</a>, <a href="#activity">Activity</a>, and <a href="#health">Health</a>.</p>
+</section>
+<section id="supervisory-control-plane" class="level4">
+<h4 class="anchored" data-anchor-id="supervisory-control-plane">Supervisory Control Plane</h4>
+<p>The SCS external interface for high-level requests, status queries, observability export, and authorized engineering access (PBS 9.2.3). Requests are handled through the Station Agent; this plane does not directly execute real-time hardware control.</p>
 </section>
 </section>
 <section id="letter-t" class="level3">
@@ -1183,7 +1211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g1cd7305</p>
+<p>Draft post-v0.0.3 gc49c468</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
