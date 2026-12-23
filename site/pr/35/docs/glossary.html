@@ -79,8 +79,8 @@ ul.task-list li input[type="checkbox"] {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <div id="quarto-announcement" data-announcement-id="06efbb06693d4e4fd133c5e769f36a69" class="alert alert-warning hidden"><div class="quarto-announcement-content">
-<p>PR #35 preview — commit 3e8fe9ea0682. Proposed changes for review.</p>
+    <div id="quarto-announcement" data-announcement-id="0f2c13f6436d2846b496dbc898c9f645" class="alert alert-warning hidden"><div class="quarto-announcement-content">
+<p>PR #35 preview — commit 1cd7305ff5c5. Proposed changes for review.</p>
 </div></div>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
@@ -286,8 +286,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#letter-c" id="toc-letter-c" class="nav-link" data-scroll-target="#letter-c">C</a></li>
   <li><a href="#letter-d" id="toc-letter-d" class="nav-link" data-scroll-target="#letter-d">D</a></li>
   <li><a href="#letter-e" id="toc-letter-e" class="nav-link" data-scroll-target="#letter-e">E</a></li>
+  <li><a href="#letter-f" id="toc-letter-f" class="nav-link" data-scroll-target="#letter-f">F</a></li>
   <li><a href="#letter-h" id="toc-letter-h" class="nav-link" data-scroll-target="#letter-h">H</a></li>
   <li><a href="#letter-i" id="toc-letter-i" class="nav-link" data-scroll-target="#letter-i">I</a></li>
+  <li><a href="#letter-j" id="toc-letter-j" class="nav-link" data-scroll-target="#letter-j">J</a></li>
   <li><a href="#letter-l" id="toc-letter-l" class="nav-link" data-scroll-target="#letter-l">L</a></li>
   <li><a href="#letter-m" id="toc-letter-m" class="nav-link" data-scroll-target="#letter-m">M</a></li>
   <li><a href="#letter-n" id="toc-letter-n" class="nav-link" data-scroll-target="#letter-n">N</a></li>
@@ -326,17 +328,17 @@ ul.task-list li input[type="checkbox"] {
 <!--
 Purpose: Provide a standalone glossary of shared ngGONG software terminology with linkable definitions.
 Audience: This glossary is intended for project developers, reviewers, and documentation contributors.
-Style: Informative reference terminology. Use precise definitions of functional roles and preserve authority boundaries.
+Style: Concise, informative controls, safety, and software terminology. Note other discipline usage where it can cause confusion.
 -->
 <p><em>Status: Draft.</em></p>
-<p>Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management, and safety. System definitions describe functional responsibilities; detailed allocations are established by the applicable requirements and interfaces.</p>
+<p>Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management, and safety. Controls, safety, and software meanings are preferred here; short usage notes identify meanings in other fields. Definitions are proposed for team review. The HLS and SIS expansions and the classification of INHIBITED as Operational Health are agreed project terms. System definitions describe functional responsibilities; detailed allocations are established by the applicable requirements and interfaces.</p>
 <section id="terms" class="level2">
 <h2 class="anchored" data-anchor-id="terms">Terms</h2>
 <section id="letter-a" class="level3">
 <h3 class="anchored" data-anchor-id="letter-a">A</h3>
 <section id="acknowledgement" class="level4">
 <h4 class="anchored" data-anchor-id="acknowledgement">Acknowledgement</h4>
-<p>Confirmation that a message, alarm, or request has been received or recognized. It does not indicate completion of an action or authorize <a href="#reset">reset</a> or restart.</p>
+<p>Operator recognition of an alarm or event indication. Acknowledgement does not clear a protective latch or authorize <a href="#reset">reset</a> or <a href="#restart">restart</a>. <em>Software usage:</em> a message acknowledgement can mean receipt or acceptance; specify which.</p>
 </section>
 <section id="activity" class="level4">
 <h4 class="anchored" data-anchor-id="activity">Activity</h4>
@@ -347,14 +349,14 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h3 class="anchored" data-anchor-id="letter-b">B</h3>
 <section id="bypass" class="level4">
 <h4 class="anchored" data-anchor-id="bypass">Bypass</h4>
-<p>An authorized suspension or substitution of a defined protective input, output, or logic path, subject to specified restrictions and compensating measures.</p>
+<p>An authorized, temporary suppression or substitution of a specified protective input, output, or logic path, with defined restrictions and compensating measures. Maintenance does not itself authorize a bypass.</p>
 </section>
 </section>
 <section id="letter-c" class="level3">
 <h3 class="anchored" data-anchor-id="letter-c">C</h3>
 <section id="cause-and-effect" class="level4">
 <h4 class="anchored" data-anchor-id="cause-and-effect">Cause and Effect (C&amp;E)</h4>
-<p>The controlled definition linking initiating conditions to protective actions, response times, confirmation criteria, and recovery conditions.</p>
+<p>A controlled record mapping initiating conditions to protective actions, required response times, confirmation criteria, and recovery conditions.</p>
 </section>
 <section id="cis-control" class="level4">
 <h4 class="anchored" data-anchor-id="cis-control">CIS Control</h4>
@@ -370,7 +372,7 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="configuration-baseline" class="level4">
 <h4 class="anchored" data-anchor-id="configuration-baseline">Configuration Baseline</h4>
-<p>An approved, identified set of software, firmware, parameters, and supporting artifacts used as the reference for deployment and change control.</p>
+<p>An approved, identified set of software, firmware, parameters, and supporting artifacts used as the reference for configuration and change control. A latest file or working copy is not necessarily a baseline.</p>
 </section>
 <section id="ci-cd" class="level4">
 <h4 class="anchored" data-anchor-id="ci-cd">Continuous Integration, Continuous Deployment (CI/CD)</h4>
@@ -419,6 +421,13 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <p>The shared repository for <a href="#engineering-data">engineering data</a> collected from software systems and equipment across the observatory. It supports operational monitoring, troubleshooting, and performance analysis.</p>
 </section>
 </section>
+<section id="letter-f" class="level3">
+<h3 class="anchored" data-anchor-id="letter-f">F</h3>
+<section id="fault" class="level4">
+<h4 class="anchored" data-anchor-id="fault">Fault</h4>
+<p>A detected abnormal condition or failure affecting an identified device or function. Its effect on station state, activity, or health follows the defined reporting model.</p>
+</section>
+</section>
 <section id="letter-h" class="level3">
 <h3 class="anchored" data-anchor-id="letter-h">H</h3>
 <section id="hardware-integration-testbed" class="level4">
@@ -430,8 +439,8 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <p>An assessment of an entity’s current ability to perform its allocated functions, including any degradation or loss of capability.</p>
 </section>
 <section id="hls" class="level4">
-<h4 class="anchored" data-anchor-id="hls">High Level Software and Controls (HLS)</h4>
-<p>The group of ngGONG systems under <a href="#pbs">PBS</a> element 9 that provides observatory supervision, station control, safety interlocks, integration and validation, and shared infrastructure.</p>
+<h4 class="anchored" data-anchor-id="hls">High Level Software (HLS)</h4>
+<p>Use <strong>HLS</strong> for the software scope and <strong>HLS and Controls (HLS&amp;C)</strong> for the combined <a href="#pbs">PBS</a> element 9 scope. The architecture and interfaces define the responsibilities of HLS and its relationships with other systems.</p>
 </section>
 </section>
 <section id="letter-i" class="level3">
@@ -444,6 +453,14 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h4 class="anchored" data-anchor-id="iti">Information Technology Infrastructure (ITI)</h4>
 <p>The ngGONG system that provides computing, storage, networking, timing, physical infrastructure, and shared services for station operations, central operations, and allocated <a href="#dms">DMS</a> needs. It includes the tools and services used to manage, secure, and recover these resources. ITI is <a href="#pbs">PBS</a> element 9.5.</p>
 </section>
+<section id="inhibit" class="level4">
+<h4 class="anchored" data-anchor-id="inhibit">Inhibit</h4>
+<p>Blocking a specified command, transition, or function. Distinguish this control action from the reported <a href="#inhibited">INHIBITED</a> health status.</p>
+</section>
+<section id="inhibited" class="level4">
+<h4 class="anchored" data-anchor-id="inhibited">INHIBITED</h4>
+<p>Operational Health status: required capability, conditions, permissions, dependencies or sufficiently valid inputs are unavailable or unsatisfied, preventing the intended operation.</p>
+</section>
 <section id="ivs" class="level4">
 <h4 class="anchored" data-anchor-id="ivs">Integration and Validation System (IVS)</h4>
 <p>The ngGONG system that provides the <a href="#ci-cd">CI/CD</a> pipeline, dedicated test hardware, software and hardware integration testbeds, and tools for managing tests and verification evidence. IVS is <a href="#pbs">PBS</a> element 9.4.</p>
@@ -454,7 +471,14 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="interlock" class="level4">
 <h4 class="anchored" data-anchor-id="interlock">Interlock</h4>
-<p>Logic or a mechanism that prevents or interrupts an action when specified conditions are not satisfied. Its responsibilities and authority are established by the applicable requirements.</p>
+<p>Control logic that prevents or interrupts an action when specified conditions are not satisfied. Use <strong>safety interlock</strong> for a function credited with hazard reduction; an operational interlock alone does not establish safety integrity. <em>Mechanical usage:</em> an interlock may be a physical arrangement; identify the mechanism and its function.</p>
+</section>
+</section>
+<section id="letter-j" class="level3">
+<h3 class="anchored" data-anchor-id="letter-j">J</h3>
+<section id="jitter" class="level4">
+<h4 class="anchored" data-anchor-id="jitter">Jitter</h4>
+<p>In motion control, unwanted variation in an axis’s position or velocity about its commanded or reference motion. Use <strong>position jitter</strong> or <strong>velocity jitter</strong> and state the measurement point, reference, units, interval, frequency band, filtering, and statistic. <em>Other usage:</em> image or pointing motion in science; clock, phase, trigger, sampling, or execution-time variation in timing and software; packet-delay variation in networks.</p>
 </section>
 </section>
 <section id="letter-l" class="level3">
@@ -498,15 +522,15 @@ Style: Informative reference terminology. Use precise definitions of functional 
 </section>
 <section id="operating-mode" class="level4">
 <h4 class="anchored" data-anchor-id="operating-mode">Operating Mode</h4>
-<p>The selected or authorized context governing an entity’s permitted behavior, such as normal operation, test, or maintenance. Mode is distinct from <a href="#state">state</a>, <a href="#activity">activity</a>, and <a href="#health">health</a>.</p>
+<p>A named selection governing a controller’s permitted commands or behavior, such as manual or automatic control. Identify the controller or device model when using this term. At station interfaces, use the defined <a href="#operational-state">Operational State</a>, <a href="#operational-activity">Operational Activity</a>, and <a href="#operational-health">Operational Health</a> fields.</p>
 </section>
 <section id="operational-activity" class="level4">
 <h4 class="anchored" data-anchor-id="operational-activity">Operational Activity</h4>
-<p>The high-level <a href="#activity">activity</a> reported for a system, subsystem, or component.</p>
+<p>What a managed system, subsystem, or component is currently doing within its actual <a href="#operational-state">Operational State</a>.</p>
 </section>
 <section id="operational-health" class="level4">
 <h4 class="anchored" data-anchor-id="operational-health">Operational Health</h4>
-<p>The <a href="#health">health</a> reported for a system, subsystem, or component under current operating conditions.</p>
+<p>A capability-based assessment for the current operational context, reported separately from <a href="#operational-state">Operational State</a> and <a href="#operational-activity">Operational Activity</a>. <a href="#inhibited">INHIBITED</a> is an Operational Health status.</p>
 </section>
 <section id="operational-policy" class="level4">
 <h4 class="anchored" data-anchor-id="operational-policy">Operational Policy</h4>
@@ -533,7 +557,7 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h3 class="anchored" data-anchor-id="letter-p">P</h3>
 <section id="permit" class="level4">
 <h4 class="anchored" data-anchor-id="permit">Permissive / Permit</h4>
-<p>A defined condition or authorization required for an action to start or continue. It allows the action but does not command it.</p>
+<p>A <strong>permissive</strong> is a condition required for an action; a <strong>permit</strong> is authorization for a defined action or capability. In the safety interface, the <a href="#sis">SIS</a> issues safety permits. A permit allows an action but does not command it or establish permission for a different action.</p>
 </section>
 <section id="ptp" class="level4">
 <h4 class="anchored" data-anchor-id="ptp">Precision Time Protocol (PTP)</h4>
@@ -548,22 +572,34 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <h3 class="anchored" data-anchor-id="letter-r">R</h3>
 <section id="reset" class="level4">
 <h4 class="anchored" data-anchor-id="reset">Reset</h4>
-<p>An authorized action that clears a retained protective condition after defined prerequisites are satisfied. Reset does not itself initiate operational restart.</p>
+<p>An authorized action clearing an eligible protective latch after its defined prerequisites are satisfied. Reset does not itself initiate <a href="#restart">restart</a> or resume operation.</p>
+</section>
+<section id="reset-eligibility" class="level4">
+<h4 class="anchored" data-anchor-id="reset-eligibility">Reset Eligibility</h4>
+<p>An indication that the defined prerequisites for evaluating a <a href="#reset">reset</a> are satisfied. Prefer this term to the ambiguous <strong>reset-permissive</strong>; it does not command reset or authorize resumed operation.</p>
+</section>
+<section id="restart" class="level4">
+<h4 class="anchored" data-anchor-id="restart">Restart / Resume</h4>
+<p>Beginning operation again or continuing an interrupted operation after the required conditions and permissions are met. This is separate from acknowledgement and clearing a latch by reset.</p>
+</section>
+<section id="ringing" class="level4">
+<h4 class="anchored" data-anchor-id="ringing">Ringing</h4>
+<p>An oscillatory response following a command change, transition, or disturbance. Use <strong>servo ringing</strong> or <strong>structural ring-down</strong> for motion, and state amplitude, frequency, and decay or settling criteria. <em>Other usage:</em> voltage or current oscillation in electrical systems; processing ripples near signal or image edges. Ringing can contribute to <a href="#jitter">jitter</a>, but the terms describe different measurements.</p>
 </section>
 </section>
 <section id="letter-s" class="level3">
 <h3 class="anchored" data-anchor-id="letter-s">S</h3>
 <section id="safe-state" class="level4">
 <h4 class="anchored" data-anchor-id="safe-state">Safe State</h4>
-<p>A defined condition that controls a specified hazard. It does not imply that the entire station is safe for operation or maintenance.</p>
+<p>A specified equipment condition that controls a defined hazard. Identify the equipment, hazard, and required condition. A <code>SAFE</code> label, safe-park position, or protective stow action needs explicit criteria; it does not establish that the whole station is safe to operate or maintain.</p>
 </section>
 <section id="sif" class="level4">
 <h4 class="anchored" data-anchor-id="sif">Safety Instrumented Function (SIF)</h4>
-<p>A protective function with defined initiating conditions, protective actions, <a href="#safe-state">safe state</a>, response time, and integrity requirements.</p>
+<p>A specified protective function implemented through sensing, logic, and final elements. Its requirements define the initiating conditions, protective action, <a href="#safe-state">safe state</a>, response time, and integrity target. The term alone does not establish achieved safety performance.</p>
 </section>
 <section id="sis" class="level4">
 <h4 class="anchored" data-anchor-id="sis">Safety Interlock System (SIS)</h4>
-<p>The safety-rated control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions within its allocated scope. The SIS may use facility-supplied backup power and approved shared network infrastructure. The SIS retains authority for protective actions when those services are degraded or unavailable.</p>
+<p>The safety control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions within its allocated scope. The SIS may use facility-supplied backup power and approved shared network infrastructure. The SIS retains authority for protective actions when those services are degraded or unavailable. <em>Other usage:</em> functional-safety references may expand SIS as Safety Instrumented System; ngGONG uses Safety Interlock System.</p>
 </section>
 <section id="srd" class="level4">
 <h4 class="anchored" data-anchor-id="srd">Science Requirements Document (SRD)</h4>
@@ -612,6 +648,10 @@ Style: Informative reference terminology. Use precise definitions of functional 
 <section id="target" class="level4">
 <h4 class="anchored" data-anchor-id="target">Target / Setpoint</h4>
 <p>A <strong>target</strong> is the desired value or position a system is directed to attain or maintain. A <strong>requested target</strong> is the value submitted to the receiving system. An <strong>accepted target</strong> is the value that system has agreed to use. A <strong>setpoint</strong> is the reference value a controller uses to regulate a controlled quantity.</p>
+</section>
+<section id="trip" class="level4">
+<h4 class="anchored" data-anchor-id="trip">Trip</h4>
+<p>A protective action initiated by a demand to bring or keep equipment in a defined <a href="#safe-state">safe state</a>. Distinguish the action from its retained indication and the reported station status.</p>
 </section>
 </section>
 <section id="letter-w" class="level3">
@@ -1143,7 +1183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Draft post-v0.0.3 g3e8fe9e</p>
+<p>Draft post-v0.0.3 g1cd7305</p>
 <p>© Copyright 2026 Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA).</p>
 <p>The U.S. National Science Foundation (NSF) Next-Generation Ground-based Solar Observing Network (ngGONG) is being designed by the NSF National Solar Observatory (NSO) with funding from NSF. NSO is managed by the Association of Universities for Research in Astronomy, Inc.&nbsp;(AURA), and funded under a cooperative agreement with the NSF.</p>
 <p>Except where otherwise noted, this documentation is licensed under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License (CC BY 4.0)</a>.</p>
