@@ -18,8 +18,8 @@ and safety.
 Controls, safety, and software meanings are preferred here; short usage notes identify meanings in other fields.
 Definitions are proposed for team review.
 The HLS and SIS expansions and the classification of INHIBITED as Operational Health are agreed project terms.
-System definitions describe functional responsibilities; detailed allocations are established by the applicable
-requirements and interfaces.
+System names and responsibilities follow the HLS & Controls PBS with Dictionary, v1.2 (Reviewed, December 21, 2026).
+Definitions summarize that scope; detailed requirements and interfaces govern implementation.
 
 ## Terms
 
@@ -41,6 +41,7 @@ The task or operation an entity is currently performing, such as acquiring an ex
 
 An authorized, temporary suppression or substitution of a specified protective input, output, or logic path,
 with defined restrictions and compensating measures.
+SIS bypass facilities are controlled, visible, and logged; HLS cannot bypass SIS enforcement (PBS 9.3 and 9.3.11).
 Maintenance does not itself authorize a bypass.
 
 ### C {#letter-c}
@@ -60,6 +61,12 @@ security objective. Each Control comprises individual [CIS Safeguards](#cis-safe
 An individual action or measure defined within a [CIS Control](#cis-control). The [CAP](#cap) records whether ngGONG
 has selected the Safeguard and tracks implementation separately.
 
+#### Common Services {#common-services}
+
+Shared station-local support for identity, configuration, timing quality, observability, command records, and runtime
+management (PBS 9.2.1).
+Collecting or presenting information does not transfer command, orchestration, or safety authority to these services.
+
 #### Condition {#condition}
 
 An observed or inferred circumstance relevant to operation, such as a wind limit being exceeded, a timing reference being lost, or an interlock being active. A condition can trigger a state transition or affect a health assessment.
@@ -74,6 +81,12 @@ A latest file or working copy is not necessarily a baseline.
 
 The practices and automation used to integrate software changes, build and test release candidates, and deploy
 authorized releases. The [IVS](#ivs) provides the shared pipeline.
+
+#### Controller {#controller}
+
+A software component that translates authorized, bounded requests into hardware-specific actions and reports local
+execution, actual state, health, and faults (PBS 9.2.5).
+*Safety usage:* a safety controller executes protective logic within the SIS; qualify the controller's role.
 
 #### Cyberinfrastructure (CI) {#cyberinfrastructure}
 
@@ -106,6 +119,11 @@ storage, preservation, and access.
 #### Design Requirements Document (DRD) {#drd}
 
 A document specifying the functions, performance, interfaces, and constraints allocated to a system or subsystem.
+
+#### Device Execution Plane {#device-execution-plane}
+
+The SCS plane containing hardware-facing controllers and common device interfaces (PBS 9.2.5).
+Controllers own device-local execution and actual hardware state; the Station Agent coordinates station workflows.
 
 ### E {#letter-e}
 
@@ -144,8 +162,9 @@ An assessment of an entity’s current ability to perform its allocated function
 
 #### High Level Software (HLS) {#hls}
 
-Use **HLS** for the software scope and **HLS and Controls (HLS&C)** for the combined [PBS](#pbs) element 9 scope.
-The architecture and interfaces define the responsibilities of HLS and its relationships with other systems.
+The project software scope, distinct from the combined High Level Software & Controls scope at PBS element 9.
+Use **HLS** for High Level Software and **HLS and Controls (HLS&C)** for the combined scope.
+Software interfaces with the SIS; safety enforcement remains within the SIS.
 
 ### I {#letter-i}
 
@@ -345,11 +364,23 @@ The term alone does not establish achieved safety performance.
 
 #### Safety Interlock System (SIS) {#sis}
 
-The safety control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions
-within its allocated scope.
-The SIS may use facility-supplied backup power and approved shared network infrastructure.
-The SIS retains authority for protective actions when those services are degraded or unavailable.
-*Other usage:* functional-safety references may expand SIS as Safety Instrumented System; ngGONG uses Safety Interlock System.
+The independent hardware safety system that evaluates safety inputs, determines permits and inhibits, and enforces
+protective actions for people and equipment (PBS 9.3).
+HLS uses the defined SIS interface for status, command gating, and recovery; it cannot override, bypass, or replace SIS enforcement.
+Shared network transport is a conditional design option, not the default safety architecture.
+*Other usage:* some references use Safety Instrumented System; ngGONG uses **Safety Interlock System**.
+
+#### Science Data Plane {#science-data-plane}
+
+The SCS plane for science-data acquisition, buffering, validation, local processing, storage, packaging, and transfer
+(PBS 9.2.6).
+It reports its own readiness and execution status; it does not own station-level observing decisions.
+Bulk science-data transport is separated from control and supervisory telemetry paths.
+
+#### Science Data System {#science-data-system}
+
+The station-local system responsible for science-data functions within the Science Data Plane (PBS 9.2.6).
+Distinguish this station scope from the broader [Data Management System](#dms).
 
 #### Science Requirements Document (SRD) {#srd}
 
@@ -370,16 +401,22 @@ end-to-end tests on representative computing and network infrastructure.
 
 A discrete condition of an entity within a defined model. The model specifies the allowed states, what each state means, and the rules for moving between them.
 
+#### State Coordination Plane {#state-coordination-plane}
+
+The SCS communication plane distributing state, events, telemetry, bounded requests and responses, and timing-related
+coordination information (PBS 9.2.4).
+It transports information; the Station Agent and contributing components retain their allocated authority.
+
 #### Station {#station}
 
 The observing facility at one of the ngGONG sites, including its building, instrumentation, and support equipment.
 
 #### Station Agent {#station-agent}
 
-The logical role within the [SCS](#scs) responsible for station-level orchestration.
-It maps accepted station-level requests to controlled workflows or state transitions, coordinates participating components,
-reconciles observed station behavior with requested outcomes, and determines station-level command results.
-This term describes a logical responsibility and does not require a single process or deployment unit.
+The single logical station-level orchestration authority within the [SCS](#scs) (PBS 9.2.2).
+It validates high-level requests, coordinates workflows, determines station-level command results, and derives station status.
+Controllers execute hardware actions, the Science Data Plane handles science data, and the SIS enforces safety.
+The role does not require one software process.
 
 #### Station Autonomy {#station-autonomy}
 
@@ -391,9 +428,10 @@ observations continue, are limited, or stop.
 
 #### Station Control System (SCS) {#scs}
 
-The software system responsible for coordinated and autonomous operation of an individual ngGONG observing station.
-It carries out station-level coordination within its allocated authority and interface boundaries as part of the
-observatory software.
+The complete station-level software system for autonomous station operation (PBS 9.2).
+It includes the Station Agent, Common Services, and four planes: Supervisory Control, State Coordination,
+Device Execution, and Science Data.
+Station-local orchestration and execution remain within the SCS; safety enforcement remains with the SIS.
 
 #### Station Zero {#station-zero}
 
@@ -407,6 +445,12 @@ A description of an entity’s current condition based on one or more reported o
 
 The Canonical SCS Operational Status consists of [Operational State](#operational-state), [Activity](#activity),
 and [Health](#health).
+
+#### Supervisory Control Plane {#supervisory-control-plane}
+
+The SCS external interface for high-level requests, status queries, observability export, and authorized engineering access
+(PBS 9.2.3).
+Requests are handled through the Station Agent; this plane does not directly execute real-time hardware control.
 
 ### T {#letter-t}
 
