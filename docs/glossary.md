@@ -8,13 +8,16 @@ format:
 <!--
 Purpose: Provide a standalone glossary of shared ngGONG software terminology with linkable definitions.
 Audience: This glossary is intended for project developers, reviewers, and documentation contributors.
-Style: Informative reference terminology. Use precise definitions of functional roles and preserve authority boundaries.
+Style: Concise, informative controls, safety, and software terminology. Note other discipline usage where it can cause confusion.
 -->
 
 *Status: Draft.*
 
 Shared terminology for the ngGONG software document set, covering observatory operations, station control, data management,
 and safety.
+Controls, safety, and software meanings are preferred here; short usage notes identify meanings in other fields.
+Definitions are proposed for team review.
+The HLS and SIS expansions and the classification of INHIBITED as Operational Health are agreed project terms.
 System definitions describe functional responsibilities; detailed allocations are established by the applicable
 requirements and interfaces.
 
@@ -24,8 +27,9 @@ requirements and interfaces.
 
 #### Acknowledgement {#acknowledgement}
 
-Confirmation that a message, alarm, or request has been received or recognized.
-It does not indicate completion of an action or authorize [reset](#reset) or restart.
+Operator recognition of an alarm or event indication.
+Acknowledgement does not clear a protective latch or authorize [reset](#reset) or [restart](#restart).
+*Software usage:* a message acknowledgement can mean receipt or acceptance; specify which.
 
 #### Activity {#activity}
 
@@ -35,14 +39,15 @@ The task or operation an entity is currently performing, such as acquiring an ex
 
 #### Bypass {#bypass}
 
-An authorized suspension or substitution of a defined protective input, output, or logic path, subject to specified
-restrictions and compensating measures.
+An authorized, temporary suppression or substitution of a specified protective input, output, or logic path,
+with defined restrictions and compensating measures.
+Maintenance does not itself authorize a bypass.
 
 ### C {#letter-c}
 
 #### Cause and Effect (C&E) {#cause-and-effect}
 
-The controlled definition linking initiating conditions to protective actions, response times, confirmation criteria,
+A controlled record mapping initiating conditions to protective actions, required response times, confirmation criteria,
 and recovery conditions.
 
 #### CIS Control {#cis-control}
@@ -62,7 +67,8 @@ An observed or inferred circumstance relevant to operation, such as a wind limit
 #### Configuration Baseline {#configuration-baseline}
 
 An approved, identified set of software, firmware, parameters, and supporting artifacts used as the reference for
-deployment and change control.
+configuration and change control.
+A latest file or working copy is not necessarily a baseline.
 
 #### Continuous Integration, Continuous Deployment (CI/CD) {#ci-cd}
 
@@ -118,6 +124,13 @@ Examples include equipment telemetry, fault histories, configuration changes, an
 The shared repository for [engineering data](#engineering-data) collected from software systems and equipment
 across the observatory. It supports operational monitoring, troubleshooting, and performance analysis.
 
+### F {#letter-f}
+
+#### Fault {#fault}
+
+A detected abnormal condition or failure affecting an identified device or function.
+Its effect on station state, activity, or health follows the defined reporting model.
+
 ### H {#letter-h}
 
 #### Hardware Integration Testbed {#hardware-integration-testbed}
@@ -129,10 +142,10 @@ hardware interactions, timing, and responses to faults.
 
 An assessment of an entity’s current ability to perform its allocated functions, including any degradation or loss of capability.
 
-#### High Level Software and Controls (HLS) {#hls}
+#### High Level Software (HLS) {#hls}
 
-The group of ngGONG systems under [PBS](#pbs) element 9 that provides observatory supervision, station control,
-safety interlocks, integration and validation, and shared infrastructure.
+Use **HLS** for the software scope and **HLS and Controls (HLS&C)** for the combined [PBS](#pbs) element 9 scope.
+The architecture and interfaces define the responsibilities of HLS and its relationships with other systems.
 
 ### I {#letter-i}
 
@@ -147,6 +160,16 @@ The ngGONG system that provides computing, storage, networking, timing, physical
 for station operations, central operations, and allocated [DMS](#dms) needs. It includes the tools and services used
 to manage, secure, and recover these resources. ITI is [PBS](#pbs) element 9.5.
 
+#### Inhibit {#inhibit}
+
+Blocking a specified command, transition, or function.
+Distinguish this control action from the reported [INHIBITED](#inhibited) health status.
+
+#### INHIBITED {#inhibited}
+
+Operational Health status: required capability, conditions, permissions, dependencies or sufficiently valid inputs are
+unavailable or unsatisfied, preventing the intended operation.
+
 #### Integration and Validation System (IVS) {#ivs}
 
 The ngGONG system that provides the [CI/CD](#ci-cd) pipeline, dedicated test hardware, software and hardware
@@ -159,8 +182,20 @@ It specifies the responsibilities and technical details needed for the participa
 
 #### Interlock {#interlock}
 
-Logic or a mechanism that prevents or interrupts an action when specified conditions are not satisfied.
-Its responsibilities and authority are established by the applicable requirements.
+Control logic that prevents or interrupts an action when specified conditions are not satisfied.
+Use **safety interlock** for a function credited with hazard reduction; an operational interlock alone does not establish
+safety integrity.
+*Mechanical usage:* an interlock may be a physical arrangement; identify the mechanism and its function.
+
+### J {#letter-j}
+
+#### Jitter {#jitter}
+
+In motion control, unwanted variation in an axis's position or velocity about its commanded or reference motion.
+Use **position jitter** or **velocity jitter** and state the measurement point, reference, units, interval, frequency band,
+filtering, and statistic.
+*Other usage:* image or pointing motion in science; clock, phase, trigger, sampling, or execution-time variation in timing
+and software; packet-delay variation in networks.
 
 ### L {#letter-l}
 
@@ -208,16 +243,20 @@ Each [SCS](#scs) retains responsibility for station-local coordination and execu
 
 #### Operating Mode {#operating-mode}
 
-The selected or authorized context governing an entity's permitted behavior, such as normal operation, test, or maintenance.
-Mode is distinct from [state](#state), [activity](#activity), and [health](#health).
+A named selection governing a controller's permitted commands or behavior, such as manual or automatic control.
+Identify the controller or device model when using this term.
+At station interfaces, use the defined [Operational State](#operational-state),
+[Operational Activity](#operational-activity), and [Operational Health](#operational-health) fields.
 
 #### Operational Activity {#operational-activity}
 
-The high-level [activity](#activity) reported for a system, subsystem, or component.
+What a managed system, subsystem, or component is currently doing within its actual [Operational State](#operational-state).
 
 #### Operational Health {#operational-health}
 
-The [health](#health) reported for a system, subsystem, or component under current operating conditions.
+A capability-based assessment for the current operational context, reported separately from
+[Operational State](#operational-state) and [Operational Activity](#operational-activity).
+[INHIBITED](#inhibited) is an Operational Health status.
 
 #### Operational Policy {#operational-policy}
 
@@ -250,8 +289,9 @@ interface is unavailable. Examples include independent console access and remote
 
 #### Permissive / Permit {#permit}
 
-A defined condition or authorization required for an action to start or continue.
-It allows the action but does not command it.
+A **permissive** is a condition required for an action; a **permit** is authorization for a defined action or capability.
+In the safety interface, the [SIS](#sis) issues safety permits.
+A permit allows an action but does not command it or establish permission for a different action.
 
 #### Precision Time Protocol (PTP) {#ptp}
 
@@ -267,27 +307,49 @@ each product’s purpose, scope, and interfaces.
 
 #### Reset {#reset}
 
-An authorized action that clears a retained protective condition after defined prerequisites are satisfied.
-Reset does not itself initiate operational restart.
+An authorized action clearing an eligible protective latch after its defined prerequisites are satisfied.
+Reset does not itself initiate [restart](#restart) or resume operation.
+
+#### Reset Eligibility {#reset-eligibility}
+
+An indication that the defined prerequisites for evaluating a [reset](#reset) are satisfied.
+Prefer this term to the ambiguous **reset-permissive**; it does not command reset or authorize resumed operation.
+
+#### Restart / Resume {#restart}
+
+Beginning operation again or continuing an interrupted operation after the required conditions and permissions are met.
+This is separate from acknowledgement and clearing a latch by reset.
+
+#### Ringing {#ringing}
+
+An oscillatory response following a command change, transition, or disturbance.
+Use **servo ringing** or **structural ring-down** for motion, and state amplitude, frequency, and decay or settling criteria.
+*Other usage:* voltage or current oscillation in electrical systems; processing ripples near signal or image edges.
+Ringing can contribute to [jitter](#jitter), but the terms describe different measurements.
 
 ### S {#letter-s}
 
 #### Safe State {#safe-state}
 
-A defined condition that controls a specified hazard.
-It does not imply that the entire station is safe for operation or maintenance.
+A specified equipment condition that controls a defined hazard.
+Identify the equipment, hazard, and required condition.
+A `SAFE` label, safe-park position, or protective stow action needs explicit criteria; it does not establish that the whole
+station is safe to operate or maintain.
 
 #### Safety Instrumented Function (SIF) {#sif}
 
-A protective function with defined initiating conditions, protective actions, [safe state](#safe-state), response time,
-and integrity requirements.
+A specified protective function implemented through sensing, logic, and final elements.
+Its requirements define the initiating conditions, protective action, [safe state](#safe-state), response time,
+and integrity target.
+The term alone does not establish achieved safety performance.
 
 #### Safety Interlock System (SIS) {#sis}
 
-The safety-rated control system with independent authority over safety permits, interlocks, inhibits, trips, and
-protective actions within its allocated scope.
-The SIS may use facility-supplied backup power and approved shared network infrastructure. The SIS retains authority
-for protective actions when those services are degraded or unavailable.
+The safety control system with independent authority over safety permits, interlocks, inhibits, trips, and protective actions
+within its allocated scope.
+The SIS may use facility-supplied backup power and approved shared network infrastructure.
+The SIS retains authority for protective actions when those services are degraded or unavailable.
+*Other usage:* functional-safety references may expand SIS as Safety Instrumented System; ngGONG uses Safety Interlock System.
 
 #### Science Requirements Document (SRD) {#srd}
 
@@ -354,6 +416,11 @@ A **target** is the desired value or position a system is directed to attain or 
 A **requested target** is the value submitted to the receiving system.
 An **accepted target** is the value that system has agreed to use.
 A **setpoint** is the reference value a controller uses to regulate a controlled quantity.
+
+#### Trip {#trip}
+
+A protective action initiated by a demand to bring or keep equipment in a defined [safe state](#safe-state).
+Distinguish the action from its retained indication and the reported station status.
 
 ### W {#letter-w}
 
