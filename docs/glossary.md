@@ -28,8 +28,6 @@ Definitions summarize that scope; detailed requirements and interfaces govern im
 #### Acknowledgement {#acknowledgement}
 
 Operator recognition of an alarm or event indication.
-Acknowledgement does not clear a protective latch or authorize [reset](#reset) or [restart](#restart).
-*Software usage:* a message acknowledgement can mean receipt or acceptance; specify which.
 
 #### Activity {#activity}
 
@@ -41,8 +39,6 @@ The task or operation an entity is currently performing, such as acquiring an ex
 
 An authorized, temporary suppression or substitution of a specified protective input, output, or logic path,
 with defined restrictions and compensating measures.
-SIS bypass facilities are controlled, visible, and logged; HLS cannot bypass SIS enforcement (PBS 9.3 and 9.3.11).
-Maintenance does not itself authorize a bypass.
 
 ### C {#letter-c}
 
@@ -65,7 +61,7 @@ has selected the Safeguard and tracks implementation separately.
 
 Shared station-local support for identity, configuration, timing quality, observability, command records, and runtime
 management (PBS 9.2.1).
-Collecting or presenting information does not transfer command, orchestration, or safety authority to these services.
+
 
 #### Condition {#condition}
 
@@ -84,9 +80,9 @@ authorized releases. The [IVS](#ivs) provides the shared pipeline.
 
 #### Controller {#controller}
 
-A software component that translates authorized, bounded requests into hardware-specific actions and reports local
-execution, actual state, health, and faults (PBS 9.2.5).
-*Safety usage:* a safety controller executes protective logic within the SIS; qualify the controller's role.
+A hardware or software component, or combination of both, that directs or regulates the behavior of a device, system, or process in response to commands, inputs, or operating conditions.
+
+The term may be qualified to indicate its role, such as a device controller, motion controller, or safety controller.
 
 #### Cyberinfrastructure (CI) {#cyberinfrastructure}
 
@@ -269,11 +265,11 @@ At station interfaces, use the defined [Operational State](#operational-state),
 
 #### Operational Activity {#operational-activity}
 
-What a managed system, subsystem, or component is currently doing within its actual [Operational State](#operational-state).
+The high-level [activity](#activity) reported for a system, subsystem, or component. What it is currently doing within its actual [Operational State](#operational-state).
 
 #### Operational Health {#operational-health}
 
-A capability-based assessment for the current operational context, reported separately from
+The [health](#health) reported for a system, subsystem, or component under current operating conditions.  Reported separately from
 [Operational State](#operational-state) and [Operational Activity](#operational-activity).
 [INHIBITED](#inhibited) is an Operational Health status.
 
@@ -327,7 +323,6 @@ each product’s purpose, scope, and interfaces.
 #### Reset {#reset}
 
 An authorized action clearing an eligible protective latch after its defined prerequisites are satisfied.
-Reset does not itself initiate [restart](#restart) or resume operation.
 
 #### Reset Eligibility {#reset-eligibility}
 
@@ -350,10 +345,11 @@ Ringing can contribute to [jitter](#jitter), but the terms describe different me
 
 #### Safe State {#safe-state}
 
-A specified equipment condition that controls a defined hazard.
-Identify the equipment, hazard, and required condition.
-A `SAFE` label, safe-park position, or protective stow action needs explicit criteria; it does not establish that the whole
-station is safe to operate or maintain.
+A defined condition of equipment or a system in which the risk associated
+with one or more specified hazards is reduced to an acceptable level.
+
+A safe state is specific to the hazards addressed and does not necessarily
+imply that the equipment or system is safe for all activities or conditions.
 
 #### Safety Instrumented Function (SIF) {#sif}
 
@@ -366,21 +362,16 @@ The term alone does not establish achieved safety performance.
 
 The independent hardware safety system that evaluates safety inputs, determines permits and inhibits, and enforces
 protective actions for people and equipment (PBS 9.3).
-HLS uses the defined SIS interface for status, command gating, and recovery; it cannot override, bypass, or replace SIS enforcement.
-Shared network transport is a conditional design option, not the default safety architecture.
 *Other usage:* some references use Safety Instrumented System; ngGONG uses **Safety Interlock System**.
 
 #### Science Data Plane {#science-data-plane}
 
 The SCS plane for science-data acquisition, buffering, validation, local processing, storage, packaging, and transfer
 (PBS 9.2.6).
-It reports its own readiness and execution status; it does not own station-level observing decisions.
-Bulk science-data transport is separated from control and supervisory telemetry paths.
 
 #### Science Data System {#science-data-system}
 
-The station-local system responsible for science-data functions within the Science Data Plane (PBS 9.2.6).
-Distinguish this station scope from the broader [Data Management System](#dms).
+The station-local system responsible for acquiring, processing, buffering, storing, and transferring science data and associated metadata to the [Data Management System](#dms).
 
 #### Science Requirements Document (SRD) {#srd}
 
@@ -405,7 +396,6 @@ A discrete condition of an entity within a defined model. The model specifies th
 
 The SCS communication plane distributing state, events, telemetry, bounded requests and responses, and timing-related
 coordination information (PBS 9.2.4).
-It transports information; the Station Agent and contributing components retain their allocated authority.
 
 #### Station {#station}
 
@@ -413,10 +403,10 @@ The observing facility at one of the ngGONG sites, including its building, instr
 
 #### Station Agent {#station-agent}
 
-The single logical station-level orchestration authority within the [SCS](#scs) (PBS 9.2.2).
-It validates high-level requests, coordinates workflows, determines station-level command results, and derives station status.
-Controllers execute hardware actions, the Science Data Plane handles science data, and the SIS enforces safety.
-The role does not require one software process.
+The logical role within the [SCS](#scs) responsible for station-level orchestration.
+It maps accepted station-level requests to controlled workflows or state transitions, coordinates participating components,
+reconciles observed station behavior with requested outcomes, and determines station-level command results.
+This term describes a logical responsibility and does not require a single process or deployment unit.
 
 #### Station Autonomy {#station-autonomy}
 
@@ -428,10 +418,8 @@ observations continue, are limited, or stop.
 
 #### Station Control System (SCS) {#scs}
 
-The complete station-level software system for autonomous station operation (PBS 9.2).
-It includes the Station Agent, Common Services, and four planes: Supervisory Control, State Coordination,
-Device Execution, and Science Data.
-Station-local orchestration and execution remain within the SCS; safety enforcement remains with the SIS.
+The software system responsible for coordinated and autonomous operation of an individual ngGONG observing station.
+It carries out station-level coordination within its allocated authority and interface boundaries as part of the observatory software.
 
 #### Station Zero {#station-zero}
 
